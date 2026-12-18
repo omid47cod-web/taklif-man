@@ -189,6 +189,8 @@ export default function RegisterPage() {
     <main className="register-page" dir="rtl">
       <div className="background-decoration decoration-one" />
       <div className="background-decoration decoration-two" />
+      <div className="background-decoration decoration-three" />
+      <div className="background-grid" />
 
       <div className="register-container">
         <header className="brand-header">
@@ -204,6 +206,8 @@ export default function RegisterPage() {
         </header>
 
         <section className="register-card">
+          <div className="card-shine" />
+
           <div className="card-heading">
             <div className="welcome-badge">
               <span className="welcome-icon">
@@ -226,9 +230,7 @@ export default function RegisterPage() {
 
           <form className="register-form" onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="fullName">
-                نام و نام خانوادگی
-              </label>
+              <label htmlFor="fullName">نام و نام خانوادگی</label>
 
               <div className="input-wrapper">
                 <span className="input-icon">
@@ -257,9 +259,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="phone">
-                شماره تماس
-              </label>
+              <label htmlFor="phone">شماره تماس</label>
 
               <div className="input-wrapper">
                 <span className="input-icon">
@@ -306,10 +306,7 @@ export default function RegisterPage() {
             </div>
 
             {error && (
-              <div
-                role="alert"
-                className="error-message"
-              >
+              <div role="alert" className="error-message">
                 <span className="error-icon">
                   <RegisterIcon name="alert" size={19} />
                 </span>
@@ -368,30 +365,54 @@ export default function RegisterPage() {
           min-height: 100vh;
           padding: 35px 18px;
           overflow: hidden;
-          background: #f3f7f8;
+          isolation: isolate;
+          background:
+            radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+            linear-gradient(145deg, #eaf5f4 0%, #f4f8fa 45%, #e9f2f5 100%);
           color: #173b50;
           font-family: inherit;
         }
 
+        .background-grid {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          opacity: 0.23;
+          background-image: radial-gradient(rgba(13, 148, 136, 0.25) 0.7px, transparent 0.7px);
+          background-size: 23px 23px;
+          mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
         .background-decoration {
           position: absolute;
-          width: 340px;
-          height: 340px;
+          z-index: -1;
+          width: 390px;
+          height: 390px;
           border-radius: 50%;
           pointer-events: none;
-          filter: blur(90px);
+          filter: blur(95px);
         }
 
         .decoration-one {
-          top: -180px;
-          right: -100px;
-          background: rgba(13, 148, 136, 0.12);
+          top: -190px;
+          right: -110px;
+          background: rgba(13, 148, 136, 0.22);
         }
 
         .decoration-two {
-          bottom: -190px;
-          left: -100px;
-          background: rgba(23, 59, 80, 0.08);
+          bottom: -200px;
+          left: -110px;
+          background: rgba(23, 119, 145, 0.16);
+        }
+
+        .decoration-three {
+          top: 40%;
+          left: 45%;
+          width: 220px;
+          height: 220px;
+          background: rgba(113, 208, 190, 0.12);
+          filter: blur(85px);
         }
 
         .register-container {
@@ -400,6 +421,7 @@ export default function RegisterPage() {
           width: 100%;
           max-width: 440px;
           margin: auto;
+          animation: container-enter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
 
         .brand-header {
@@ -418,13 +440,19 @@ export default function RegisterPage() {
           width: 57px;
           height: 57px;
           flex-shrink: 0;
-          border: 1px solid #c9e5e0;
-          border-radius: 18px;
-          background: #e7f5f2;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 19px;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(215, 243, 237, 0.72));
           color: #087f76;
           font-size: 18px;
           font-weight: 900;
           letter-spacing: -1px;
+          box-shadow:
+            0 10px 30px rgba(13, 148, 136, 0.12),
+            inset 0 1px 1px rgba(255, 255, 255, 1),
+            inset 0 -1px 0 rgba(13, 148, 136, 0.08);
+          backdrop-filter: blur(18px) saturate(180%);
+          -webkit-backdrop-filter: blur(18px) saturate(180%);
         }
 
         .logo-dot {
@@ -436,6 +464,7 @@ export default function RegisterPage() {
           border: 2px solid #e7f5f2;
           border-radius: 50%;
           background: #0d9488;
+          box-shadow: 0 0 10px rgba(13, 148, 136, 0.55);
         }
 
         .brand-text span {
@@ -453,14 +482,35 @@ export default function RegisterPage() {
         }
 
         .register-card {
-          padding: 27px;
-          border: 1px solid #e1e9ec;
-          border-radius: 25px;
-          background: rgba(255, 255, 255, 0.96);
-          box-shadow: 0 12px 40px rgba(23, 59, 80, 0.07);
+          position: relative;
+          overflow: hidden;
+          padding: 29px;
+          border: 1px solid rgba(255, 255, 255, 0.88);
+          border-radius: 28px;
+          background:
+            linear-gradient(145deg, rgba(255, 255, 255, 0.83), rgba(255, 255, 255, 0.56)),
+            rgba(240, 250, 249, 0.48);
+          box-shadow:
+            0 25px 70px rgba(32, 78, 91, 0.12),
+            0 8px 24px rgba(13, 148, 136, 0.06),
+            inset 0 1px 1px rgba(255, 255, 255, 1),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+          backdrop-filter: blur(30px) saturate(190%);
+          -webkit-backdrop-filter: blur(30px) saturate(190%);
+        }
+
+        .card-shine {
+          position: absolute;
+          top: 0;
+          left: 10%;
+          width: 80%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+          pointer-events: none;
         }
 
         .card-heading {
+          position: relative;
           margin-bottom: 25px;
         }
 
@@ -470,12 +520,17 @@ export default function RegisterPage() {
           gap: 7px;
           padding: 7px 11px;
           margin-bottom: 16px;
-          border: 1px solid #d9eeea;
+          border: 1px solid rgba(255, 255, 255, 0.95);
           border-radius: 30px;
-          background: #f0f8f6;
+          background: linear-gradient(135deg, rgba(230, 250, 245, 0.9), rgba(255, 255, 255, 0.68));
           color: #0d887e;
           font-size: 11px;
           font-weight: 800;
+          box-shadow:
+            0 4px 14px rgba(13, 148, 136, 0.07),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
         }
 
         .welcome-icon {
@@ -484,8 +539,9 @@ export default function RegisterPage() {
           justify-content: center;
           width: 19px;
           height: 19px;
+          border: 1px solid rgba(255, 255, 255, 0.9);
           border-radius: 50%;
-          background: #d9efea;
+          background: rgba(13, 148, 136, 0.12);
         }
 
         .card-heading h2 {
@@ -499,7 +555,7 @@ export default function RegisterPage() {
 
         .card-heading p {
           margin: 9px 0 0;
-          color: #758992;
+          color: #71858d;
           font-size: 12px;
           line-height: 2.1;
         }
@@ -524,19 +580,31 @@ export default function RegisterPage() {
           gap: 11px;
           min-height: 55px;
           padding: 0 14px;
-          border: 1px solid #e0e9ec;
-          border-radius: 14px;
-          background: #f8fafb;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 15px;
+          background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(239, 249, 248, 0.57));
+          box-shadow:
+            0 5px 16px rgba(36, 83, 96, 0.045),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 0 rgba(13, 148, 136, 0.04);
           transition:
-            border-color 0.2s ease,
-            background 0.2s ease,
-            box-shadow 0.2s ease;
+            border-color 0.25s ease,
+            background 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.25s ease;
+          backdrop-filter: blur(18px) saturate(160%);
+          -webkit-backdrop-filter: blur(18px) saturate(160%);
         }
 
         .input-wrapper:focus-within {
-          border-color: #70bdb3;
-          background: #ffffff;
-          box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.09);
+          border-color: rgba(13, 148, 136, 0.48);
+          background: rgba(255, 255, 255, 0.94);
+          box-shadow:
+            0 8px 24px rgba(13, 148, 136, 0.09),
+            0 0 0 4px rgba(13, 148, 136, 0.09),
+            inset 0 1px 0 #ffffff;
+          transform: translateY(-1px);
         }
 
         .input-icon {
@@ -584,6 +652,7 @@ export default function RegisterPage() {
           justify-content: center;
           flex-shrink: 0;
           color: #0d9488;
+          animation: valid-pop 0.25s ease both;
         }
 
         .input-hint {
@@ -591,7 +660,7 @@ export default function RegisterPage() {
           align-items: center;
           gap: 7px;
           margin-top: 8px;
-          color: #8a9ba1;
+          color: #82969d;
           font-size: 10px;
           line-height: 1.8;
         }
@@ -602,6 +671,7 @@ export default function RegisterPage() {
           flex-shrink: 0;
           border-radius: 50%;
           background: #0d9488;
+          box-shadow: 0 0 7px rgba(13, 148, 136, 0.4);
         }
 
         .error-message {
@@ -609,10 +679,14 @@ export default function RegisterPage() {
           align-items: flex-start;
           gap: 10px;
           padding: 12px;
-          border: 1px solid #f0d8d2;
-          border-radius: 13px;
-          background: #fff5f2;
+          border: 1px solid rgba(239, 173, 157, 0.65);
+          border-radius: 14px;
+          background: rgba(255, 240, 235, 0.82);
           color: #a95543;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          animation: error-enter 0.25s ease both;
         }
 
         .error-icon {
@@ -631,6 +705,7 @@ export default function RegisterPage() {
         }
 
         .submit-button {
+          position: relative;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -639,25 +714,47 @@ export default function RegisterPage() {
           min-height: 55px;
           padding: 10px 16px;
           margin-top: 2px;
-          border: 1px solid #087f76;
-          border-radius: 14px;
-          background: #0d9488;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 15px;
+          background: linear-gradient(120deg, #0d9488 0%, #0b827b 55%, #087f76 100%);
           color: #ffffff;
           cursor: pointer;
           font-family: inherit;
           font-size: 13px;
           font-weight: 850;
-          box-shadow: 0 5px 14px rgba(13, 148, 136, 0.16);
+          box-shadow:
+            0 9px 22px rgba(13, 148, 136, 0.24),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25),
+            inset 0 -1px 0 rgba(0, 70, 65, 0.15);
           transition:
             background 0.2s ease,
             box-shadow 0.2s ease,
             transform 0.2s ease;
         }
 
+        .submit-button::before {
+          position: absolute;
+          top: 0;
+          left: -120%;
+          width: 60%;
+          height: 100%;
+          content: '';
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+          transform: skewX(-20deg);
+          transition: left 0.6s ease;
+        }
+
+        .submit-button:hover:not(:disabled)::before {
+          left: 150%;
+        }
+
         .submit-button:hover:not(:disabled) {
-          background: #0b8178;
-          box-shadow: 0 7px 18px rgba(13, 148, 136, 0.2);
-          transform: translateY(-1px);
+          background: linear-gradient(120deg, #0b827b, #08766f);
+          box-shadow:
+            0 12px 27px rgba(13, 148, 136, 0.29),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          transform: translateY(-2px);
         }
 
         .submit-button:active:not(:disabled) {
@@ -675,9 +772,12 @@ export default function RegisterPage() {
           justify-content: center;
           width: 33px;
           height: 33px;
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          border-radius: 10px;
-          background: rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 11px;
+          background: rgba(255, 255, 255, 0.17);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
         }
 
         .button-spinner {
@@ -694,23 +794,30 @@ export default function RegisterPage() {
           display: flex;
           align-items: flex-start;
           gap: 11px;
-          padding: 13px;
+          padding: 14px;
           margin-top: 22px;
-          border: 1px solid #e4edee;
-          border-radius: 14px;
-          background: #f7fafb;
+          border: 1px solid rgba(255, 255, 255, 0.92);
+          border-radius: 16px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.69), rgba(232, 246, 244, 0.52));
+          box-shadow:
+            0 6px 18px rgba(36, 83, 96, 0.045),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px) saturate(170%);
+          -webkit-backdrop-filter: blur(20px) saturate(170%);
         }
 
         .security-icon {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 35px;
-          height: 35px;
+          width: 36px;
+          height: 36px;
           flex-shrink: 0;
-          border-radius: 11px;
-          background: #e8f4f2;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 12px;
+          background: linear-gradient(145deg, rgba(225, 246, 241, 0.95), rgba(255, 255, 255, 0.7));
           color: #0d9488;
+          box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
         }
 
         .security-note strong {
@@ -734,7 +841,7 @@ export default function RegisterPage() {
           justify-content: center;
           gap: 10px;
           padding-top: 25px;
-          color: #8a9ba1;
+          color: #82969d;
           font-size: 10px;
           font-weight: 650;
         }
@@ -742,12 +849,45 @@ export default function RegisterPage() {
         .footer-line {
           width: 19px;
           height: 1px;
-          background: #cbdcde;
+          background: rgba(133, 166, 170, 0.55);
         }
 
         @keyframes spin {
           to {
             transform: rotate(360deg);
+          }
+        }
+
+        @keyframes container-enter {
+          from {
+            opacity: 0;
+            transform: translateY(15px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes valid-pop {
+          from {
+            opacity: 0;
+            transform: scale(0.7);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes error-enter {
+          from {
+            opacity: 0;
+            transform: translateY(-5px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
           }
         }
 
@@ -767,7 +907,7 @@ export default function RegisterPage() {
           .brand-logo {
             width: 51px;
             height: 51px;
-            border-radius: 16px;
+            border-radius: 17px;
           }
 
           .brand-text h1 {
@@ -775,8 +915,8 @@ export default function RegisterPage() {
           }
 
           .register-card {
-            padding: 21px 17px;
-            border-radius: 21px;
+            padding: 23px 17px;
+            border-radius: 24px;
           }
 
           .card-heading {

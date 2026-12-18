@@ -1,0 +1,187 @@
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/package-lock.json b/package-lock.json[m
+[1mindex f491824..0e9f625 100644[m
+[1m--- a/package-lock.json[m
+[1m+++ b/package-lock.json[m
+[36m@@ -11,7 +11,7 @@[m
+         "@opennextjs/cloudflare": "^1.20.12",[m
+         "@supabase/ssr": "^0.12.7",[m
+         "@supabase/supabase-js": "^2.117.2",[m
+[31m-        "next": "16.3.8",[m
+[32m+[m[32m        "next": "16.4.1",[m
+         "react": "19.2.8",[m
+         "react-dom": "19.2.8"[m
+       },[m
+[36m@@ -2888,9 +2888,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/env": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/env/-/env-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-Al9zqHVV7TJv0eFuOU4U7Lvv74PTih4Ch63sk2xCIpSTkE3udFnaOcnzP2lQVymiL7yS9Cj2iClUXlR3EQ5sEw==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/env/-/env-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-5sUUrrSvs/2/2LnLoesybMGx12EtPB46fdZ6RhAw0XDGSPxU2LFyQBB7yuEiOFFJPKmBY6+q2jTr1/AMbnp0/g==",[m
+       "license": "MIT"[m
+     },[m
+     "node_modules/@next/eslint-plugin-next": {[m
+[36m@@ -2937,9 +2937,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-darwin-arm64": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-2JPRMh2nmQG5CiL7cXGL9AGwnPWJQ//cTtAUCT+w511QHk79SYz3LGv/pc5X643B/WEO0rvu3Yww0hqwt3kgeA==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-U+hQ5Gj3fpzf4fveTIF3dpUFYhaSW8vHhdAnbiIomzXzg7boreYFgBqprepXFtW4sw+aTttiNmg0gew/iFNhbg==",[m
+       "cpu": [[m
+         "arm64"[m
+       ],[m
+[36m@@ -2953,9 +2953,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-darwin-x64": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-GZtCCOBKJ4leVIT/Th0llWKhD1ca92lzbQiS5R5ON9QkoiFnilFsebDae1JU2a3HWoKMEmEZWGs1AGLavVM72Q==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-/hqC3V1XLUjhMASf/WridKdO9FXoEgN3HBWmtKbj00MPgnltutfraWJ3bYTpCRIgEIpbjJyOVLpYgAhh/BkdcQ==",[m
+       "cpu": [[m
+         "x64"[m
+       ],[m
+[36m@@ -2969,9 +2969,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-linux-arm64-gnu": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-O659ygeQYqneJ1fBKMpFxIFqYkYswu8IAS1OCKK/4f3ZgJJm1dRz4fVJZRi/kLLWjnBKnebOePA4WNv+sV1pVA==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-GHzncHbcaS9g95kcvTNtKQW3aCLoR+xc3Jm7qrkpk1R+D2BjMHIPyvQGRPKCdMX95BsH/421jBUK06q9tEwzjw==",[m
+       "cpu": [[m
+         "arm64"[m
+       ],[m
+[36m@@ -2985,9 +2985,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-linux-arm64-musl": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-dSjKSyWpzxoO1d3DIZZcP4XJcNaKeLmxQMFOiYl5vuBRMmweIqnAhty8tAmRsvTss779cK1FtYnDMj40e4TQlg==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-1SuJyDxW/PR9dHJat/ZRgcYLhuSZ+1psP4DlKb2tKIuXbjygqpLrJWRSq+onZQBv8LcmU67EIrmb6c3XTaJLjw==",[m
+       "cpu": [[m
+         "arm64"[m
+       ],[m
+[36m@@ -3001,9 +3001,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-linux-x64-gnu": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-lbqOuz3RPRcv+o9msNsJw5x4+Y1ZwPTs6vmL6DCf7i0fZfvng/F59wyeDwqHIvV0mK//RBy/jJkZ+nCKsSMXjQ==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-Istng1hMGp9TGO4lUqeKLd70MPN/OOkucVTP2Nmj+gLkwBgmPqUw8CJYBCC7nbl/B/23bBCcjCI5Hsh6hazC1A==",[m
+       "cpu": [[m
+         "x64"[m
+       ],[m
+[36m@@ -3017,9 +3017,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-linux-x64-musl": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-+316WswI8ScVgZeUd+1KGaXkHhaYQzCjvH/05TZSpJ8zBizb1a4G7DtO7F12jcBIqMOtsz9ji1t48fmKtzqsGA==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-aSC9wMNiZRRFVpPkPWBzRwLQxIGm/CiQcXyFF1XNcgodb+uMxdk7aSSGGpDXCbnvZdf4itjHxpOd5h7i7zaiYw==",[m
+       "cpu": [[m
+         "x64"[m
+       ],[m
+[36m@@ -3033,9 +3033,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-win32-arm64-msvc": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-ji0gd4kMYUxO+1fJBIbiBVRCjzG/lloiyCccnlebvb1ZJ5qXCPZqYg4Jl1DrrixnWNMKylzgpmMWx0yNDYXlzw==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-t/myvwFDlypMUjRvbBf8qLPyuaB0iXYYdBtwMt6DM6f+60wtGr4bSYholdPqNeV5VUXZhrpMwfza829kmhS3iA==",[m
+       "cpu": [[m
+         "arm64"[m
+       ],[m
+[36m@@ -3049,9 +3049,9 @@[m
+       }[m
+     },[m
+     "node_modules/@next/swc-win32-x64-msvc": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-WcTlaKt/TWkh5kUjdJcUmB1XgZ+1c6fz4Y9fDHL73YNSdGaUWjceeWrrlwF0nv19iABYWC4iAq1oX1w4Bn0vfg==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-6ICqPo9awCkrtYNPhwkx1uU7rlFWrZRrIboDHS2LU+jv088UBYQtmJ25h6pCp27/+FZjF6BQ4Te4ErugyMeuBg==",[m
+       "cpu": [[m
+         "x64"[m
+       ],[m
+[36m@@ -8751,12 +8751,12 @@[m
+       }[m
+     },[m
+     "node_modules/next": {[m
+[31m-      "version": "16.3.8",[m
+[31m-      "resolved": "https://registry.npmjs.org/next/-/next-16.3.8.tgz",[m
+[31m-      "integrity": "sha512-U7QEZaTini6wKrb8A8hqLLqYQyCetegKjCpJOyxk642vWoMoU1x5PyZCJFvgYgiptA8xc5j/9xYlZFO7w9Sjmw==",[m
+[32m+[m[32m      "version": "16.4.1",[m
+[32m+[m[32m      "resolved": "https://registry.npmjs.org/next/-/next-16.4.1.tgz",[m
+[32m+[m[32m      "integrity": "sha512-uc657V62E34fOI6W5NtG9IzwsPcms0Z60grz2MJGtglgD+pTFnNt4Yw2PzaU622tfX4vhrDgLZzicE2YlhI20Q==",[m
+       "license": "MIT",[m
+       "dependencies": {[m
+[31m-        "@next/env": "16.3.8",[m
+[32m+[m[32m        "@next/env": "16.4.1",[m
+         "@swc/helpers": "0.5.23",[m
+         "baseline-browser-mapping": "^2.9.19",[m
+         "caniuse-lite": "^1.0.30001579",[m
+[36m@@ -8770,15 +8770,15 @@[m
+         "node": ">=20.9.0"[m
+       },[m
+       "optionalDependencies": {[m
+[31m-        "@next/swc-darwin-arm64": "16.3.8",[m
+[31m-        "@next/swc-darwin-x64": "16.3.8",[m
+[31m-        "@next/swc-linux-arm64-gnu": "16.3.8",[m
+[31m-        "@next/swc-linux-arm64-musl": "16.3.8",[m
+[31m-        "@next/swc-linux-x64-gnu": "16.3.8",[m
+[31m-        "@next/swc-linux-x64-musl": "16.3.8",[m
+[31m-        "@next/swc-win32-arm64-msvc": "16.3.8",[m
+[31m-        "@next/swc-win32-x64-msvc": "16.3.8",[m
+[31m-        "sharp": "^0.35.4"[m
+[32m+[m[32m        "@next/swc-darwin-arm64": "16.4.1",[m
+[32m+[m[32m        "@next/swc-darwin-x64": "16.4.1",[m
+[32m+[m[32m        "@next/swc-linux-arm64-gnu": "16.4.1",[m
+[32m+[m[32m        "@next/swc-linux-arm64-musl": "16.4.1",[m
+[32m+[m[32m        "@next/swc-linux-x64-gnu": "16.4.1",[m
+[32m+[m[32m        "@next/swc-linux-x64-musl": "16.4.1",[m
+[32m+[m[32m        "@next/swc-win32-arm64-msvc": "16.4.1",[m
+[32m+[m[32m        "@next/swc-win32-x64-msvc": "16.4.1",[m
+[32m+[m[32m        "sharp": "^0.35.5"[m
+       },[m
+       "peerDependencies": {[m
+         "@opentelemetry/api": "^1.1.0",[m
+[1mdiff --git a/package.json b/package.json[m
+[1mindex 824b70c..c764e31 100644[m
+[1m--- a/package.json[m
+[1m+++ b/package.json[m
+[36m@@ -16,7 +16,7 @@[m
+     "@opennextjs/cloudflare": "^1.20.12",[m
+     "@supabase/ssr": "^0.12.7",[m
+     "@supabase/supabase-js": "^2.117.2",[m
+[31m-    "next": "16.3.8",[m
+[32m+[m[32m    "next": "16.4.1",[m
+     "react": "19.2.8",[m
+     "react-dom": "19.2.8"[m
+   },[m

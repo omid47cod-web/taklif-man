@@ -123,7 +123,6 @@ export default function SupportPage() {
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 
-  // دریافت اطلاعات دانش‌آموز
   useEffect(() => {
     try {
       const savedStudent = localStorage.getItem('taklif-man-student')
@@ -159,7 +158,6 @@ export default function SupportPage() {
     }
   }, [router])
 
-  // ثبت خوانده‌شدن پاسخ‌های مدیریت
   const markManagementMessagesRead = useCallback(
     async (currentConversationId: string) => {
       const { error: readError } = await supabase
@@ -176,7 +174,6 @@ export default function SupportPage() {
     [supabase]
   )
 
-  // ساخت یا دریافت گفت‌وگو
   useEffect(() => {
     if (!student) return
 
@@ -276,7 +273,6 @@ export default function SupportPage() {
     }
   }, [student, supabase, reloadKey, markManagementMessagesRead])
 
-  // دریافت زنده پیام‌های جدید و حذف‌شده
   useEffect(() => {
     if (!conversationId) return
 
@@ -337,7 +333,6 @@ export default function SupportPage() {
     }
   }, [conversationId, supabase, markManagementMessagesRead])
 
-  // ارسال پیام دانش‌آموز
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -407,7 +402,6 @@ export default function SupportPage() {
     }
   }
 
-  // حذف پیام خود دانش‌آموز
   async function deleteMessage(message: SupportMessage) {
     if (
       message.sender_type !== 'student' ||
@@ -459,33 +453,36 @@ export default function SupportPage() {
 
   if (!studentChecked || !student) {
     return (
-      <main
-        dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-[#f3f7f8] text-[#173b50]"
-      >
-        <div className="flex items-center gap-3 rounded-2xl border border-[#e2ebed] bg-white px-5 py-4 shadow-sm">
+      <main dir="rtl" className="support-page flex min-h-screen items-center justify-center">
+        <div className="glass-panel flex items-center gap-3 rounded-2xl px-5 py-4">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#0d9488]" />
           <p className="text-sm text-[#71838b]">در حال آماده‌سازی...</p>
         </div>
+        <SupportStyles />
       </main>
     )
   }
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#f3f7f8] text-[#173b50]">
-      <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col border-x border-[#e5edef] bg-white/40">
-        <header className="sticky top-0 z-20 border-b border-[#e5edef] bg-white/90 px-4 py-4 backdrop-blur-xl sm:px-6">
+    <main dir="rtl" className="support-page min-h-screen text-[#173b50]">
+      <div className="support-glow glow-one" />
+      <div className="support-glow glow-two" />
+      <div className="support-glow glow-three" />
+      <div className="support-pattern" />
+
+      <div className="support-shell mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col">
+        <header className="support-header sticky top-0 z-20 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => router.back()}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#e2ebed] bg-white text-[#526b75] transition hover:border-[#0d9488]/30 hover:bg-[#f1faf8] hover:text-[#0d9488]"
+              className="glass-icon-button flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-[#526b75]"
               aria-label="بازگشت"
             >
               <SupportIcon name="back" />
             </button>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#cce7e2] bg-[#eaf7f5] text-[#0d9488]">
+            <div className="brand-symbol flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-[#0d9488]">
               <SupportIcon name="user" size={23} />
             </div>
 
@@ -493,23 +490,23 @@ export default function SupportPage() {
               <h1 className="truncate text-base font-extrabold text-[#173b50] sm:text-lg">
                 ارتباط با مدیریت
               </h1>
-              <p className="mt-1 text-xs text-[#84969c]">
+              <p className="mt-1 text-xs text-[#71878e]">
                 گفت‌وگوی خصوصی و پشتیبانی
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-full border border-[#cce7e2] bg-[#eff9f7] px-2.5 py-1.5">
+            <div className="support-status flex items-center gap-1.5 rounded-full px-2.5 py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0d9488]" />
-              <span className="text-[10px] font-medium text-[#0d9488]">
+              <span className="text-[10px] font-semibold text-[#0d887e]">
                 پشتیبانی
               </span>
             </div>
           </div>
         </header>
 
-        <section className="flex-1 px-4 py-5 sm:px-6">
-          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#dcece9] bg-gradient-to-l from-[#eaf7f5] to-white p-4">
-            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cce7e2] bg-white text-[#0d9488]">
+        <section className="relative flex-1 px-4 py-5 sm:px-6">
+          <div className="student-welcome mb-5 flex items-start gap-3 rounded-2xl p-4">
+            <div className="welcome-symbol mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0d9488]">
               <SupportIcon name="shield" size={20} />
             </div>
             <div className="min-w-0">
@@ -525,14 +522,14 @@ export default function SupportPage() {
 
           {loading ? (
             <div className="flex min-h-[38vh] flex-col items-center justify-center gap-4">
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#0d9488]/15 border-t-[#0d9488]" />
+              <div className="glass-loader h-11 w-11 animate-spin rounded-full border-2 border-[#0d9488]/15 border-t-[#0d9488]" />
               <p className="text-sm text-[#84969c]">
                 در حال آماده‌سازی گفت‌وگو...
               </p>
             </div>
           ) : error && !conversationId ? (
             <div className="flex min-h-[35vh] flex-col items-center justify-center text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl border border-red-100 bg-red-50 text-red-500">
+              <div className="glass-empty mb-4 flex h-16 w-16 items-center justify-center rounded-3xl text-red-500">
                 <SupportIcon name="message" size={27} />
               </div>
               <h2 className="text-base font-extrabold text-[#173b50]">
@@ -545,7 +542,7 @@ export default function SupportPage() {
               <button
                 type="button"
                 onClick={() => setReloadKey((value) => value + 1)}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#cce7e2] bg-[#eff9f7] px-4 py-2.5 text-sm font-semibold text-[#0d9488] transition hover:bg-[#e1f3f0]"
+                className="glass-action mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#0d9488]"
               >
                 <SupportIcon name="refresh" size={17} />
                 تلاش دوباره
@@ -553,8 +550,8 @@ export default function SupportPage() {
             </div>
           ) : messages.length === 0 ? (
             <div className="flex min-h-[35vh] items-center justify-center">
-              <div className="w-full rounded-3xl border border-[#e5edef] bg-white px-6 py-9 text-center shadow-[0_10px_35px_rgba(23,59,80,0.045)]">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-[#cce7e2] bg-[#eff9f7] text-[#0d9488]">
+              <div className="empty-chat w-full rounded-3xl px-6 py-9 text-center">
+                <div className="empty-chat-icon mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl text-[#0d9488]">
                   <SupportIcon name="message" size={28} />
                 </div>
                 <h2 className="text-lg font-extrabold text-[#173b50]">
@@ -573,7 +570,7 @@ export default function SupportPage() {
           ) : (
             <div className="space-y-4">
               <div className="pb-1 text-center">
-                <span className="rounded-full border border-[#e5edef] bg-white px-3 py-1.5 text-[10px] text-[#91a0a5]">
+                <span className="message-divider rounded-full px-3 py-1.5 text-[10px] text-[#91a0a5]">
                   پیام‌های گفت‌وگو
                 </span>
               </div>
@@ -584,13 +581,13 @@ export default function SupportPage() {
                 return (
                   <div
                     key={message.id}
-                    className={`flex ${isStudentMessage ? 'justify-start' : 'justify-end'}`}
+                    className={`message-enter flex ${isStudentMessage ? 'justify-start' : 'justify-end'}`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-3xl px-4 py-3 shadow-[0_3px_12px_rgba(23,59,80,0.035)] sm:max-w-[80%] ${
+                      className={`message-bubble max-w-[88%] rounded-3xl px-4 py-3 sm:max-w-[80%] ${
                         isStudentMessage
-                          ? 'rounded-br-md border border-[#cce7e2] bg-[#eaf7f5] text-[#173b50]'
-                          : 'rounded-bl-md border border-[#e5edef] bg-white text-[#173b50]'
+                          ? 'student-message rounded-br-md'
+                          : 'management-message rounded-bl-md'
                       }`}
                     >
                       {!isStudentMessage && (
@@ -636,20 +633,18 @@ export default function SupportPage() {
           )}
 
           {error && conversationId && !loading && (
-            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-xs leading-6 text-red-700">
+            <div className="error-panel mt-4 flex items-start gap-2 rounded-2xl px-4 py-3 text-xs leading-6 text-red-700">
               <span className="shrink-0 font-bold">!</span>
               <p>{error}</p>
             </div>
           )}
         </section>
 
-        <footer className="sticky bottom-0 border-t border-[#e5edef] bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-4 backdrop-blur-xl sm:px-6">
+        <footer className="support-composer sticky bottom-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-4 sm:px-6">
           <form onSubmit={sendMessage}>
             <div
-              className={`flex items-end gap-2 rounded-2xl border bg-[#f8fafb] p-2 transition ${
-                sending
-                  ? 'border-[#e5edef]'
-                  : 'border-[#dfe9eb] focus-within:border-[#0d9488]/50 focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(13,148,136,0.07)]'
+              className={`composer-box flex items-end gap-2 rounded-2xl p-2 transition ${
+                sending ? 'opacity-75' : ''
               }`}
             >
               <textarea
@@ -672,7 +667,7 @@ export default function SupportPage() {
                   !text.trim() ||
                   text.trim().length > 2000
                 }
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#173b50] text-white transition hover:bg-[#0d9488] disabled:cursor-not-allowed disabled:opacity-35"
+                className="send-button flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white transition disabled:cursor-not-allowed disabled:opacity-35"
                 aria-label="ارسال پیام"
               >
                 {sending ? (
@@ -684,8 +679,7 @@ export default function SupportPage() {
             </div>
 
             <div className="mt-2 flex items-center justify-between px-1">
-              <p className="text-[10px] leading-5 text-[#91a0a5]">
-              </p>
+              <p className="text-[10px] leading-5 text-[#91a0a5]" />
               <span
                 className={`text-[10px] tabular-nums ${
                   text.length > 1900 ? 'text-[#0d9488]' : 'text-[#91a0a5]'
@@ -704,6 +698,296 @@ export default function SupportPage() {
           </div>
         </footer>
       </div>
+
+      <SupportStyles />
     </main>
+  )
+}
+
+function SupportStyles() {
+  return (
+    <style jsx global>{`
+      .support-page {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.94), transparent 56%),
+          linear-gradient(145deg, #eaf5f4 0%, #f4f8fa 48%, #eaf3f5 100%);
+      }
+
+      .support-glow {
+        position: fixed;
+        z-index: -1;
+        width: 390px;
+        height: 390px;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(100px);
+      }
+
+      .glow-one {
+        top: -170px;
+        right: -130px;
+        background: rgba(13,148,136,.23);
+      }
+
+      .glow-two {
+        bottom: -190px;
+        left: -130px;
+        background: rgba(23,119,145,.17);
+      }
+
+      .glow-three {
+        top: 40%;
+        left: 40%;
+        width: 230px;
+        height: 230px;
+        background: rgba(113,208,190,.12);
+      }
+
+      .support-pattern {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: .2;
+        background-image: radial-gradient(rgba(13,148,136,.25) .7px, transparent .7px);
+        background-size: 23px 23px;
+        mask-image: linear-gradient(to bottom, black, transparent 90%);
+      }
+
+      .support-shell {
+        position: relative;
+        border-right: 1px solid rgba(255,255,255,.65);
+        border-left: 1px solid rgba(255,255,255,.65);
+        background: rgba(255,255,255,.17);
+        box-shadow: 0 0 70px rgba(32,78,91,.035);
+      }
+
+      .support-header {
+        border-bottom: 1px solid rgba(255,255,255,.85);
+        background: rgba(255,255,255,.63);
+        box-shadow: 0 8px 28px rgba(32,78,91,.055);
+        backdrop-filter: blur(28px) saturate(190%);
+        -webkit-backdrop-filter: blur(28px) saturate(190%);
+      }
+
+      .glass-icon-button,
+      .brand-symbol,
+      .support-status,
+      .welcome-symbol,
+      .glass-action,
+      .glass-empty,
+      .empty-chat,
+      .empty-chat-icon,
+      .message-divider {
+        border: 1px solid rgba(255,255,255,.92);
+        box-shadow:
+          0 5px 18px rgba(32,78,91,.055),
+          inset 0 1px 0 rgba(255,255,255,.95);
+        backdrop-filter: blur(20px) saturate(175%);
+        -webkit-backdrop-filter: blur(20px) saturate(175%);
+      }
+
+      .glass-icon-button {
+        background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(242,250,249,.58));
+        transition: transform .2s ease, color .2s ease, box-shadow .2s ease;
+      }
+
+      .glass-icon-button:hover {
+        color: #0d9488;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(13,148,136,.12), inset 0 1px 0 #fff;
+      }
+
+      .brand-symbol {
+        background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(215,243,237,.65));
+        box-shadow: 0 8px 22px rgba(13,148,136,.1), inset 0 1px 0 #fff;
+      }
+
+      .support-status {
+        background: rgba(231,248,244,.73);
+        border-color: rgba(255,255,255,.95);
+      }
+
+      .student-welcome {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.95);
+        background: linear-gradient(125deg, rgba(255,255,255,.77), rgba(224,246,240,.57));
+        box-shadow: 0 10px 28px rgba(32,78,91,.055), inset 0 1px 0 #fff;
+        backdrop-filter: blur(25px) saturate(185%);
+        -webkit-backdrop-filter: blur(25px) saturate(185%);
+      }
+
+      .student-welcome::after {
+        position: absolute;
+        top: 0;
+        left: 8%;
+        width: 84%;
+        height: 1px;
+        content: '';
+        background: linear-gradient(90deg, transparent, white, transparent);
+      }
+
+      .welcome-symbol,
+      .empty-chat-icon {
+        background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(218,244,237,.65));
+      }
+
+      .empty-chat {
+        position: relative;
+        overflow: hidden;
+        border-radius: 26px;
+        background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.53));
+        box-shadow: 0 20px 55px rgba(32,78,91,.075), inset 0 1px 0 #fff;
+      }
+
+      .empty-chat::before {
+        position: absolute;
+        top: 0;
+        left: 10%;
+        width: 80%;
+        height: 1px;
+        content: '';
+        background: linear-gradient(90deg, transparent, white, transparent);
+      }
+
+      .message-divider {
+        background: rgba(255,255,255,.68);
+      }
+
+      .message-bubble {
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+          0 9px 26px rgba(32,78,91,.065),
+          inset 0 1px 0 rgba(255,255,255,.9);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        animation: support-message-in .3s ease both;
+      }
+
+      .student-message {
+        border: 1px solid rgba(255,255,255,.95);
+        background: linear-gradient(135deg, rgba(221,246,239,.88), rgba(255,255,255,.72));
+      }
+
+      .management-message {
+        border: 1px solid rgba(255,255,255,.96);
+        background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(246,250,251,.72));
+      }
+
+      .message-bubble::before {
+        position: absolute;
+        top: 0;
+        left: 12%;
+        width: 76%;
+        height: 1px;
+        content: '';
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,1), transparent);
+        pointer-events: none;
+      }
+
+      .error-panel {
+        border: 1px solid rgba(239,173,157,.65);
+        background: rgba(255,240,235,.79);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .support-composer {
+        border-top: 1px solid rgba(255,255,255,.9);
+        background: rgba(255,255,255,.68);
+        box-shadow: 0 -9px 30px rgba(32,78,91,.055);
+        backdrop-filter: blur(30px) saturate(190%);
+        -webkit-backdrop-filter: blur(30px) saturate(190%);
+      }
+
+      .composer-box {
+        border: 1px solid rgba(255,255,255,.98);
+        background: linear-gradient(135deg, rgba(255,255,255,.87), rgba(239,249,247,.65));
+        box-shadow: 0 8px 25px rgba(32,78,91,.06), inset 0 1px 0 #fff;
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+      }
+
+      .composer-box:focus-within {
+        border-color: rgba(13,148,136,.42);
+        background: rgba(255,255,255,.91);
+        box-shadow: 0 9px 28px rgba(13,148,136,.09), 0 0 0 3px rgba(13,148,136,.075), inset 0 1px 0 #fff;
+      }
+
+      .send-button {
+        border: 1px solid rgba(255,255,255,.32);
+        background: linear-gradient(135deg, #0d9488, #08766f);
+        box-shadow: 0 7px 17px rgba(13,148,136,.23), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+
+      .send-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(13,148,136,.3), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+
+      .send-button:active:not(:disabled) {
+        transform: scale(.96);
+      }
+
+      .glass-action {
+        border-color: rgba(255,255,255,.95);
+        background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(225,246,241,.7));
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+
+      .glass-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 22px rgba(13,148,136,.12), inset 0 1px 0 #fff;
+      }
+
+      .glass-empty {
+        background: rgba(255,240,235,.8);
+      }
+
+      .glass-loader {
+        box-shadow: 0 8px 22px rgba(13,148,136,.1);
+      }
+
+      @keyframes support-message-in {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .support-shell {
+          border: 0;
+        }
+
+        .support-header {
+          padding-top: max(14px, env(safe-area-inset-top));
+        }
+
+        .message-bubble {
+          max-width: 91%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .message-bubble,
+        .send-button,
+        .glass-icon-button,
+        .glass-action {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    `}</style>
   )
 }

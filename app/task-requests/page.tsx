@@ -354,17 +354,18 @@ export default function TaskRequestsPage() {
   return (
     <main
       dir="rtl"
-      className="relative min-h-screen overflow-hidden bg-[#f3f7f8] px-4 py-5 text-[#173b50] sm:px-6 sm:py-8"
+      className="request-page relative min-h-screen overflow-hidden px-4 py-5 text-[#173b50] sm:px-6 sm:py-8"
     >
-      <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#0d9488]/[0.08] blur-[100px]" />
-      <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#173b50]/[0.05] blur-[110px]" />
+      <div className="request-orb request-orb-one" />
+      <div className="request-orb request-orb-two" />
+      <div className="request-orb request-orb-three" />
 
       <div className="relative z-10 mx-auto w-full max-w-[680px]">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="بازگشت"
-          className="group inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-medium text-[#557080] transition hover:text-[#0d9488]"
+          className="request-back group inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-medium text-[#557080] transition hover:text-[#0d9488]"
         >
           <span className="transition-transform group-hover:-translate-x-1">
             <RequestIcon name="back" size={19} />
@@ -372,8 +373,8 @@ export default function TaskRequestsPage() {
           بازگشت
         </button>
 
-        <header className="mb-8 mt-7 flex items-center gap-4 sm:mb-10 sm:mt-9 sm:gap-5">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#173b50] text-white shadow-lg shadow-[#173b50]/10 sm:h-16 sm:w-16">
+        <header className="request-header mb-8 mt-7 flex items-center gap-4 sm:mb-10 sm:mt-9 sm:gap-5">
+          <div className="request-header-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white sm:h-16 sm:w-16">
             <RequestIcon name="document" size={29} />
           </div>
 
@@ -395,10 +396,10 @@ export default function TaskRequestsPage() {
             type="button"
             onClick={openNewRequest}
             disabled={!studentReady}
-            className="group w-full rounded-[26px] border border-[#dce7e9] bg-white p-5 text-right shadow-[0_12px_40px_rgba(23,59,80,0.045)] transition duration-200 hover:-translate-y-1 hover:border-[#0d9488]/40 hover:shadow-[0_16px_42px_rgba(13,148,136,0.09)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-[30px] sm:p-7"
+            className="request-card request-card-primary group w-full rounded-[26px] p-5 text-right transition duration-300 hover:-translate-y-1 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-[30px] sm:p-7"
           >
             <div className="flex items-center gap-4 sm:gap-5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#e7f5f3] text-[#0d9488] transition group-hover:bg-[#0d9488] group-hover:text-white sm:h-16 sm:w-16">
+              <div className="request-card-icon request-card-icon-primary flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[#0d9488] transition group-hover:text-white sm:h-16 sm:w-16">
                 <RequestIcon name="plus" size={28} />
               </div>
 
@@ -416,7 +417,7 @@ export default function TaskRequestsPage() {
               </span>
             </div>
 
-            <div className="mt-5 flex items-center gap-2 border-t border-[#edf1f2] pt-4 text-xs font-semibold text-[#0d9488]">
+            <div className="request-card-footer mt-5 flex items-center gap-2 pt-4 text-xs font-semibold text-[#0d9488]">
               <RequestIcon name="send" size={15} />
               شروع ثبت درخواست
             </div>
@@ -426,10 +427,10 @@ export default function TaskRequestsPage() {
             type="button"
             onClick={() => setModal('history')}
             disabled={!studentReady}
-            className="group w-full rounded-[26px] border border-[#dce7e9] bg-white p-5 text-right shadow-[0_12px_40px_rgba(23,59,80,0.045)] transition duration-200 hover:-translate-y-1 hover:border-[#173b50]/30 hover:shadow-[0_16px_42px_rgba(23,59,80,0.08)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-[30px] sm:p-7"
+            className="request-card request-card-secondary group w-full rounded-[26px] p-5 text-right transition duration-300 hover:-translate-y-1 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-[30px] sm:p-7"
           >
             <div className="flex items-center gap-4 sm:gap-5">
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#edf2f6] text-[#173b50] transition group-hover:bg-[#173b50] group-hover:text-white sm:h-16 sm:w-16">
+              <div className="request-card-icon request-card-icon-secondary relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[#173b50] transition group-hover:text-white sm:h-16 sm:w-16">
                 <RequestIcon name="history" size={28} />
 
                 {requests.some(
@@ -455,20 +456,20 @@ export default function TaskRequestsPage() {
               </span>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#edf1f2] pt-4">
+            <div className="request-card-footer mt-5 flex items-center justify-between gap-3 pt-4">
               <span className="flex items-center gap-2 text-xs font-semibold text-[#557080]">
                 <RequestIcon name="eye" size={15} />
                 مشاهده سوابق و پاسخ‌ها
               </span>
 
-              <span className="rounded-full bg-[#edf2f6] px-3 py-1 text-[11px] font-bold text-[#557080]">
+              <span className="request-count rounded-full px-3 py-1 text-[11px] font-bold text-[#557080]">
                 {requests.length} درخواست
               </span>
             </div>
           </button>
         </section>
 
-        <aside className="mt-6 flex items-start gap-3 rounded-2xl border border-[#dce7e9] bg-[#eaf3f5] p-4 sm:p-5">
+        <aside className="request-info mt-6 flex items-start gap-3 rounded-2xl p-4 sm:p-5">
           <span className="mt-0.5 shrink-0 text-[#0d9488]">
             <RequestIcon name="info" size={19} />
           </span>
@@ -487,7 +488,7 @@ export default function TaskRequestsPage() {
       {/* پنجره ثبت درخواست جدید */}
       {modal === 'new' && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#102d3c]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          className="request-overlay fixed inset-0 z-50 flex items-end justify-center p-0 backdrop-blur-md sm:items-center sm:p-5"
           onClick={closeModal}
         >
           <section
@@ -495,11 +496,11 @@ export default function TaskRequestsPage() {
             aria-modal="true"
             aria-labelledby="new-request-title"
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] border border-[#dce7e9] bg-white p-5 shadow-2xl sm:rounded-[28px] sm:p-7"
+            className="request-modal max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] p-5 sm:rounded-[28px] sm:p-7"
           >
             <div className="mb-6 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e7f5f3] text-[#0d9488]">
+                <div className="request-modal-icon flex h-11 w-11 items-center justify-center rounded-xl text-[#0d9488]">
                   <RequestIcon name="plus" size={22} />
                 </div>
                 <div>
@@ -517,7 +518,7 @@ export default function TaskRequestsPage() {
                 onClick={closeModal}
                 disabled={sending}
                 aria-label="بستن پنجره"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#dce7e9] bg-[#f8fbfb] text-[#557080] transition hover:border-[#0d9488]/40 hover:text-[#0d9488] disabled:opacity-40"
+                className="request-close flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#557080] transition hover:text-[#0d9488] disabled:opacity-40"
               >
                 <RequestIcon name="close" size={19} />
               </button>
@@ -540,7 +541,7 @@ export default function TaskRequestsPage() {
                   maxLength={100}
                   required
                   disabled={sending || !studentReady}
-                  className="h-14 w-full rounded-2xl border border-[#dce7e9] bg-[#f8fbfb] px-4 text-sm text-[#173b50] outline-none transition placeholder:text-[#a4b3ba] focus:border-[#0d9488] focus:bg-white focus:ring-4 focus:ring-[#0d9488]/10 disabled:opacity-50"
+                  className="request-input h-14 w-full rounded-2xl px-4 text-sm text-[#173b50] outline-none transition placeholder:text-[#a4b3ba] focus:ring-4 focus:ring-[#0d9488]/10 disabled:opacity-50"
                 />
                 <p className="mt-2 text-left text-[11px] tabular-nums text-[#91a1a9]">
                   {subject.length}/100
@@ -563,7 +564,7 @@ export default function TaskRequestsPage() {
                   maxLength={500}
                   required
                   disabled={sending || !studentReady}
-                  className="min-h-[150px] w-full resize-y rounded-2xl border border-[#dce7e9] bg-[#f8fbfb] px-4 py-3.5 text-sm leading-8 text-[#173b50] outline-none transition placeholder:whitespace-pre-line placeholder:text-[#a4b3ba] focus:border-[#0d9488] focus:bg-white focus:ring-4 focus:ring-[#0d9488]/10 disabled:opacity-50"
+                  className="request-input min-h-[150px] w-full resize-y rounded-2xl px-4 py-3.5 text-sm leading-8 text-[#173b50] outline-none transition placeholder:whitespace-pre-line placeholder:text-[#a4b3ba] focus:ring-4 focus:ring-[#0d9488]/10 disabled:opacity-50"
                 />
                 <p className="mt-2 text-left text-[11px] tabular-nums text-[#91a1a9]">
                   {description.length}/500
@@ -574,10 +575,8 @@ export default function TaskRequestsPage() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`flex items-start gap-3 rounded-2xl border p-4 text-sm leading-7 ${
-                    success
-                      ? 'border-[#0d9488]/20 bg-[#eaf7f4] text-[#147b70]'
-                      : 'border-red-200 bg-red-50 text-red-700'
+                  className={`request-feedback flex items-start gap-3 rounded-2xl p-4 text-sm leading-7 ${
+                    success ? 'request-feedback-success' : 'request-feedback-error'
                   }`}
                 >
                   <span className="mt-0.5 shrink-0">
@@ -594,7 +593,7 @@ export default function TaskRequestsPage() {
               <button
                 type="submit"
                 disabled={sending || !studentReady}
-                className="group flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[#173b50] px-5 py-3 font-bold text-white shadow-lg shadow-[#173b50]/10 transition duration-200 hover:bg-[#20536b] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                className="request-submit group flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl px-5 py-3 font-bold text-white transition duration-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {sending ? (
                   <>
@@ -618,7 +617,7 @@ export default function TaskRequestsPage() {
       {/* پنجره درخواست‌های قبلی */}
       {modal === 'history' && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#102d3c]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          className="request-overlay fixed inset-0 z-50 flex items-end justify-center p-0 backdrop-blur-md sm:items-center sm:p-5"
           onClick={closeModal}
         >
           <section
@@ -626,11 +625,11 @@ export default function TaskRequestsPage() {
             aria-modal="true"
             aria-labelledby="request-history-title"
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] border border-[#dce7e9] bg-white p-5 shadow-2xl sm:rounded-[28px] sm:p-7"
+            className="request-modal max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] p-5 sm:rounded-[28px] sm:p-7"
           >
             <div className="mb-6 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf2f6] text-[#173b50]">
+                <div className="request-modal-icon request-modal-icon-blue flex h-11 w-11 items-center justify-center rounded-xl text-[#173b50]">
                   <RequestIcon name="history" size={22} />
                 </div>
                 <div>
@@ -647,7 +646,7 @@ export default function TaskRequestsPage() {
                 type="button"
                 onClick={closeModal}
                 aria-label="بستن پنجره"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#dce7e9] bg-[#f8fbfb] text-[#557080] transition hover:border-[#0d9488]/40 hover:text-[#0d9488]"
+                className="request-close flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#557080] transition hover:text-[#0d9488]"
               >
                 <RequestIcon name="close" size={19} />
               </button>
@@ -662,7 +661,7 @@ export default function TaskRequestsPage() {
                 type="button"
                 onClick={() => void loadRequests()}
                 disabled={loadingRequests}
-                className="shrink-0 rounded-xl border border-[#dce7e9] bg-[#f8fbfb] px-3 py-2 text-xs font-semibold text-[#557080] transition hover:border-[#0d9488]/40 hover:text-[#0d9488] disabled:opacity-40"
+                className="request-secondary-button shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-[#557080] transition hover:text-[#0d9488] disabled:opacity-40"
               >
                 {loadingRequests ? 'در حال بارگذاری...' : 'بروزرسانی'}
               </button>
@@ -674,19 +673,19 @@ export default function TaskRequestsPage() {
                 در حال دریافت درخواست‌ها...
               </div>
             ) : listError ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-700">
+              <div className="request-error rounded-2xl p-4 text-sm leading-7">
                 {listError}
                 <button
                   type="button"
                   onClick={() => void loadRequests()}
-                  className="mt-2 block font-semibold text-red-700 underline underline-offset-4"
+                  className="mt-2 block font-semibold underline underline-offset-4"
                 >
                   تلاش دوباره
                 </button>
               </div>
             ) : requests.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#dce7e9] bg-[#f8fbfb] px-4 py-10 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e7f5f3] text-[#0d9488]">
+              <div className="request-empty rounded-2xl px-4 py-10 text-center">
+                <div className="request-empty-icon mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-[#0d9488]">
                   <RequestIcon name="document" size={23} />
                 </div>
                 <p className="text-sm font-semibold text-[#557080]">
@@ -706,7 +705,7 @@ export default function TaskRequestsPage() {
                       key={item.id}
                       type="button"
                       onClick={() => void openRequest(item)}
-                      className="w-full rounded-2xl border border-[#e3ebed] bg-[#f9fbfb] p-4 text-right transition hover:border-[#0d9488]/35 hover:bg-[#f1f9f8]"
+                      className="request-history-item w-full rounded-2xl p-4 text-right transition"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -721,13 +720,13 @@ export default function TaskRequestsPage() {
                         <span className="relative mt-1 shrink-0 text-[#0d9488]">
                           <RequestIcon name="document" size={20} />
                           {replyCount > 0 && item.student_read_at == null && (
-                            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#f9fbfb] bg-red-500" />
+                            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
                           )}
                         </span>
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dce7e9] bg-white px-2.5 py-1 text-[11px] text-[#718693]">
+                        <span className="request-tag inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] text-[#718693]">
                           <RequestIcon name="clock" size={13} />
                           {replyCount > 0
                             ? `${replyCount} پاسخ مدیریت`
@@ -748,7 +747,7 @@ export default function TaskRequestsPage() {
             <button
               type="button"
               onClick={closeModal}
-              className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#dce7e9] bg-[#f8fbfb] text-sm font-bold text-[#557080] transition hover:border-[#0d9488]/40 hover:text-[#0d9488]"
+              className="request-secondary-button mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-[#557080] transition hover:text-[#0d9488]"
             >
               <RequestIcon name="back" size={17} />
               بازگشت
@@ -760,7 +759,7 @@ export default function TaskRequestsPage() {
       {/* پنجره جزئیات درخواست و پاسخ مدیریت */}
       {selectedRequest && (
         <div
-          className="fixed inset-0 z-[60] flex items-end justify-center bg-[#102d3c]/65 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          className="request-overlay request-overlay-detail fixed inset-0 z-[60] flex items-end justify-center p-0 backdrop-blur-md sm:items-center sm:p-5"
           onClick={closeDetail}
         >
           <section
@@ -768,7 +767,7 @@ export default function TaskRequestsPage() {
             aria-modal="true"
             aria-labelledby="request-detail-title"
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] border border-[#dce7e9] bg-white p-5 shadow-2xl sm:rounded-[28px] sm:p-7"
+            className="request-modal max-h-[90vh] w-full max-w-[620px] overflow-y-auto rounded-t-[26px] p-5 sm:rounded-[28px] sm:p-7"
           >
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
@@ -784,13 +783,13 @@ export default function TaskRequestsPage() {
                 type="button"
                 onClick={closeDetail}
                 disabled={loadingDetail}
-                className="rounded-xl border border-[#dce7e9] bg-[#f8fbfb] px-3 py-2 text-sm font-medium text-[#557080] transition hover:border-[#0d9488]/40 hover:text-[#0d9488] disabled:opacity-40"
+                className="request-secondary-button rounded-xl px-3 py-2 text-sm font-medium text-[#557080] transition hover:text-[#0d9488] disabled:opacity-40"
               >
                 بستن
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[#dce7e9] bg-[#f8fbfb] p-4">
+            <div className="request-content-box rounded-2xl p-4">
               <p className="mb-2 text-xs font-bold text-[#0d9488]">درخواست شما</p>
               <p className="whitespace-pre-line break-words text-sm leading-8 text-[#385768]">
                 {selectedRequest.requested_content || 'متن درخواست موجود نیست.'}
@@ -810,19 +809,19 @@ export default function TaskRequestsPage() {
                 در حال دریافت پاسخ‌ها...
               </div>
             ) : detailError ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-700">
+              <div className="request-error rounded-2xl p-4 text-sm leading-7">
                 {detailError}
                 <button
                   type="button"
                   onClick={() => void openRequest(selectedRequest)}
-                  className="mt-2 block font-semibold text-red-700 underline underline-offset-4"
+                  className="mt-2 block font-semibold underline underline-offset-4"
                 >
                   تلاش دوباره
                 </button>
               </div>
             ) : !selectedRequest.replies?.length ? (
-              <div className="rounded-2xl border border-dashed border-[#dce7e9] bg-[#f8fbfb] p-5 text-center">
-                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf3f5] text-[#81939d]">
+              <div className="request-empty rounded-2xl p-5 text-center">
+                <div className="request-empty-icon mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-[#81939d]">
                   <RequestIcon name="clock" size={22} />
                 </div>
                 <p className="text-sm font-semibold text-[#557080]">
@@ -837,7 +836,7 @@ export default function TaskRequestsPage() {
                 {selectedRequest.replies.map((reply) => (
                   <article
                     key={reply.id}
-                    className="rounded-2xl border border-[#cce9e4] bg-[#f0f9f7] p-4"
+                    className="request-reply rounded-2xl p-4"
                   >
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <span className="text-sm font-bold text-[#147b70]">
@@ -879,14 +878,14 @@ export default function TaskRequestsPage() {
                                       src={url}
                                       alt={attachment.original_name || 'تصویر پاسخ مدیریت'}
                                       loading="lazy"
-                                      className="max-h-[420px] w-full rounded-xl border border-[#dce7e9] bg-white object-contain"
+                                      className="request-attachment-image max-h-[420px] w-full rounded-xl object-contain"
                                     />
                                   </a>
 
                                   {attachment.download_url && (
                                     <a
                                       href={attachment.download_url}
-                                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#0d9488]/25 bg-white px-4 py-2 text-sm font-semibold text-[#147b70] transition hover:bg-[#eaf7f4]"
+                                      className="request-download inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[#147b70] transition"
                                     >
                                       <RequestIcon name="document" size={17} />
                                       دانلود تصویر
@@ -898,7 +897,7 @@ export default function TaskRequestsPage() {
                                   href={url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-2 rounded-xl border border-[#dce7e9] bg-white px-3 py-2 text-sm font-medium text-[#147b70] transition hover:border-[#0d9488]/40"
+                                  className="request-download inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#147b70] transition"
                                 >
                                   <RequestIcon name="document" size={18} />
                                   {attachment.original_name || 'مشاهده فایل پیوست'}
@@ -921,7 +920,7 @@ export default function TaskRequestsPage() {
                 setDetailError('')
                 void loadRequests()
               }}
-              className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#173b50] text-sm font-bold text-white transition hover:bg-[#20536b]"
+              className="request-submit mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white transition"
             >
               <RequestIcon name="check" size={18} />
               بازگشت به درخواست‌ها
@@ -929,6 +928,413 @@ export default function TaskRequestsPage() {
           </section>
         </div>
       )}
+
+      <style jsx global>{`
+        .request-page {
+          isolation: isolate;
+          background:
+            radial-gradient(ellipse at 12% 12%, rgba(13, 148, 136, 0.10), transparent 38%),
+            radial-gradient(ellipse at 88% 75%, rgba(56, 125, 151, 0.08), transparent 40%),
+            linear-gradient(145deg, #f8fcfc 0%, #eff6f7 48%, #f5f9fa 100%);
+        }
+
+        .request-page::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: -1;
+          opacity: 0.28;
+          background-image: radial-gradient(rgba(23, 59, 80, 0.16) 0.7px, transparent 0.7px);
+          background-size: 24px 24px;
+          mask-image: linear-gradient(to bottom, black, transparent 75%);
+        }
+
+        .request-orb {
+          position: absolute;
+          z-index: 0;
+          pointer-events: none;
+          border-radius: 999px;
+          filter: blur(75px);
+          opacity: 0.55;
+        }
+
+        .request-orb-one {
+          width: 290px;
+          height: 290px;
+          top: -100px;
+          right: -100px;
+          background: rgba(13, 148, 136, 0.17);
+        }
+
+        .request-orb-two {
+          width: 340px;
+          height: 340px;
+          bottom: -130px;
+          left: -120px;
+          background: rgba(49, 107, 133, 0.12);
+        }
+
+        .request-orb-three {
+          width: 180px;
+          height: 180px;
+          top: 48%;
+          right: 8%;
+          background: rgba(113, 211, 194, 0.10);
+          filter: blur(65px);
+        }
+
+        .request-back {
+          transition: color 180ms ease;
+        }
+
+        .request-header-icon {
+          background: linear-gradient(145deg, #24566b, #12394d);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          box-shadow:
+            0 12px 28px rgba(23, 59, 80, 0.17),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25),
+            inset 0 -5px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .request-card {
+          position: relative;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.92);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.83),
+            rgba(255, 255, 255, 0.57)
+          );
+          -webkit-backdrop-filter: blur(22px) saturate(145%);
+          backdrop-filter: blur(22px) saturate(145%);
+          box-shadow:
+            0 16px 42px rgba(23, 59, 80, 0.065),
+            0 3px 10px rgba(23, 59, 80, 0.025),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .request-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          border-radius: inherit;
+          background: linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.5),
+            transparent 35%,
+            transparent 75%,
+            rgba(13, 148, 136, 0.035)
+          );
+        }
+
+        .request-card-primary:hover {
+          border-color: rgba(13, 148, 136, 0.36);
+          box-shadow:
+            0 22px 48px rgba(13, 148, 136, 0.11),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .request-card-secondary:hover {
+          border-color: rgba(23, 59, 80, 0.25);
+          box-shadow:
+            0 22px 48px rgba(23, 59, 80, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .request-card-icon {
+          border: 1px solid rgba(255, 255, 255, 0.8);
+          box-shadow:
+            0 5px 15px rgba(23, 59, 80, 0.045),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .request-card-icon-primary {
+          background: linear-gradient(145deg, rgba(225, 248, 243, 0.95), rgba(204, 239, 231, 0.78));
+        }
+
+        .request-card-primary:hover .request-card-icon-primary {
+          background: linear-gradient(145deg, #13a99b, #087f77);
+        }
+
+        .request-card-icon-secondary {
+          background: linear-gradient(145deg, rgba(239, 245, 249, 0.98), rgba(220, 232, 239, 0.8));
+        }
+
+        .request-card-secondary:hover .request-card-icon-secondary {
+          background: linear-gradient(145deg, #315d73, #173b50);
+        }
+
+        .request-card-footer {
+          position: relative;
+          border-top: 1px solid rgba(130, 157, 168, 0.16);
+        }
+
+        .request-count {
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          background: rgba(237, 244, 247, 0.65);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .request-info {
+          border: 1px solid rgba(255, 255, 255, 0.88);
+          background: linear-gradient(
+            135deg,
+            rgba(225, 243, 243, 0.75),
+            rgba(237, 246, 248, 0.65)
+          );
+          -webkit-backdrop-filter: blur(18px);
+          backdrop-filter: blur(18px);
+          box-shadow:
+            0 8px 24px rgba(23, 59, 80, 0.035),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .request-overlay {
+          background: rgba(11, 34, 47, 0.48);
+          animation: request-overlay-in 180ms ease-out both;
+        }
+
+        .request-overlay-detail {
+          background: rgba(11, 34, 47, 0.62);
+        }
+
+        .request-modal {
+          position: relative;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(244, 250, 250, 0.94)
+          );
+          -webkit-backdrop-filter: blur(30px) saturate(155%);
+          backdrop-filter: blur(30px) saturate(155%);
+          box-shadow:
+            0 28px 90px rgba(4, 29, 43, 0.25),
+            0 6px 22px rgba(4, 29, 43, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+          animation: request-modal-in 240ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(13, 148, 136, 0.3) transparent;
+        }
+
+        .request-modal-icon {
+          border: 1px solid rgba(13, 148, 136, 0.13);
+          background: linear-gradient(145deg, rgba(227, 248, 243, 0.95), rgba(207, 239, 231, 0.75));
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .request-modal-icon-blue {
+          border-color: rgba(49, 93, 115, 0.12);
+          background: linear-gradient(145deg, rgba(237, 245, 249, 0.95), rgba(216, 231, 239, 0.8));
+        }
+
+        .request-close {
+          border: 1px solid rgba(126, 157, 169, 0.2);
+          background: rgba(246, 250, 250, 0.75);
+          box-shadow:
+            0 4px 12px rgba(23, 59, 80, 0.035),
+            inset 0 1px 0 white;
+        }
+
+        .request-close:hover {
+          border-color: rgba(13, 148, 136, 0.4);
+          background: rgba(231, 248, 244, 0.9);
+        }
+
+        .request-input {
+          border: 1px solid rgba(155, 181, 190, 0.34);
+          background: linear-gradient(
+            145deg,
+            rgba(244, 249, 249, 0.88),
+            rgba(255, 255, 255, 0.78)
+          );
+          box-shadow:
+            inset 0 2px 5px rgba(23, 59, 80, 0.025),
+            0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .request-input:focus {
+          border-color: rgba(13, 148, 136, 0.72);
+          background: rgba(255, 255, 255, 0.97);
+          box-shadow:
+            0 0 0 4px rgba(13, 148, 136, 0.09),
+            0 5px 16px rgba(13, 148, 136, 0.055),
+            inset 0 1px 0 white;
+        }
+
+        .request-input::placeholder {
+          color: #a4b3ba;
+        }
+
+        .request-submit {
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: linear-gradient(115deg, #173b50, #245b6c);
+          box-shadow:
+            0 10px 22px rgba(23, 59, 80, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.17);
+        }
+
+        .request-submit:hover {
+          background: linear-gradient(115deg, #20536b, #087f77);
+          box-shadow:
+            0 13px 26px rgba(13, 100, 105, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .request-feedback {
+          border: 1px solid;
+          -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+        }
+
+        .request-feedback-success {
+          border-color: rgba(13, 148, 136, 0.22);
+          background: rgba(225, 247, 241, 0.78);
+          color: #147b70;
+        }
+
+        .request-feedback-error,
+        .request-error {
+          border: 1px solid rgba(220, 90, 90, 0.2);
+          background: rgba(255, 239, 239, 0.85);
+          color: #b42332;
+        }
+
+        .request-secondary-button {
+          border: 1px solid rgba(150, 177, 187, 0.32);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.82),
+            rgba(239, 246, 247, 0.75)
+          );
+          box-shadow:
+            0 4px 12px rgba(23, 59, 80, 0.035),
+            inset 0 1px 0 white;
+        }
+
+        .request-secondary-button:hover {
+          border-color: rgba(13, 148, 136, 0.38);
+          background: rgba(231, 248, 244, 0.85);
+        }
+
+        .request-empty {
+          border: 1px dashed rgba(133, 165, 176, 0.45);
+          background: rgba(246, 251, 251, 0.65);
+          -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+        }
+
+        .request-empty-icon {
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          background: linear-gradient(145deg, #e6f8f3, #d6eee9);
+          box-shadow: inset 0 1px 0 white;
+        }
+
+        .request-history-item {
+          border: 1px solid rgba(151, 177, 187, 0.25);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.75),
+            rgba(243, 249, 249, 0.65)
+          );
+          -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+          box-shadow:
+            0 5px 15px rgba(23, 59, 80, 0.025),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .request-history-item:hover {
+          border-color: rgba(13, 148, 136, 0.35);
+          background: linear-gradient(
+            145deg,
+            rgba(240, 251, 248, 0.9),
+            rgba(231, 247, 244, 0.8)
+          );
+          box-shadow: 0 9px 22px rgba(13, 148, 136, 0.07);
+        }
+
+        .request-tag {
+          border: 1px solid rgba(151, 177, 187, 0.22);
+          background: rgba(255, 255, 255, 0.72);
+        }
+
+        .request-content-box {
+          border: 1px solid rgba(13, 148, 136, 0.15);
+          background: linear-gradient(
+            145deg,
+            rgba(235, 249, 246, 0.8),
+            rgba(247, 251, 251, 0.78)
+          );
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .request-reply {
+          border: 1px solid rgba(13, 148, 136, 0.2);
+          background: linear-gradient(
+            145deg,
+            rgba(235, 250, 246, 0.85),
+            rgba(247, 252, 250, 0.78)
+          );
+          box-shadow:
+            0 8px 20px rgba(13, 148, 136, 0.045),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .request-attachment-image {
+          border: 1px solid rgba(151, 177, 187, 0.3);
+          background: rgba(255, 255, 255, 0.8);
+          box-shadow: 0 8px 22px rgba(23, 59, 80, 0.06);
+        }
+
+        .request-download {
+          border: 1px solid rgba(13, 148, 136, 0.2);
+          background: rgba(255, 255, 255, 0.78);
+          box-shadow: inset 0 1px 0 white;
+        }
+
+        .request-download:hover {
+          border-color: rgba(13, 148, 136, 0.4);
+          background: rgba(231, 248, 244, 0.9);
+        }
+
+        @keyframes request-overlay-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes request-modal-in {
+          from {
+            opacity: 0;
+            transform: translateY(14px) scale(0.985);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @media (max-width: 639px) {
+          .request-modal {
+            max-height: 92dvh;
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .request-page *,
+          .request-page *::before,
+          .request-page *::after {
+            scroll-behavior: auto !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
     </main>
   )
 }

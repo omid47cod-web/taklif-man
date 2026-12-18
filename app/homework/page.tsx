@@ -139,13 +139,16 @@ export default function HomeworkPage() {
 
   return (
     <main className="homework-page" dir="rtl">
-      <div className="page-decoration" aria-hidden="true" />
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <div className="ambient ambient-three" aria-hidden="true" />
+      <div className="background-grid" aria-hidden="true" />
 
       <div className="container">
-        <header className="topbar">
+        <header className="topbar glass-panel">
           <button
             type="button"
-            className="back-button"
+            className="back-button glass-control"
             onClick={() => router.back()}
             aria-label="بازگشت"
           >
@@ -165,12 +168,15 @@ export default function HomeworkPage() {
 
           <div className="brand-status" title="تکلیف من">
             <span />
+            <span className="status-label">فعال</span>
           </div>
         </header>
 
         <section className="page-heading">
           <div className="eyebrow">
-            <span className="eyebrow-line" />
+            <span className="eyebrow-icon">
+              <Icon name="book" size={14} />
+            </span>
             فضای آموزشی شما
           </div>
 
@@ -181,9 +187,15 @@ export default function HomeworkPage() {
           <p className="intro">
             تکالیف کلاس را ببین و جزئیات هرکدام را بررسی کن.
           </p>
+
+          <div className="heading-decoration">
+            <span />
+            <span />
+            <span />
+          </div>
         </section>
 
-        <section className="list-section">
+        <section className="list-section glass-panel">
           <div className="list-heading">
             <div className="list-heading-title">
               <div className="heading-icon">
@@ -209,6 +221,8 @@ export default function HomeworkPage() {
               )}
             </div>
           </div>
+
+          <div className="section-divider" />
 
           {loading ? (
             <div className="homework-list" aria-label="در حال بارگذاری تکالیف">
@@ -274,6 +288,7 @@ export default function HomeworkPage() {
                   key={item.id}
                   onClick={() => router.push(`/homework/${item.id}`)}
                   aria-label={`مشاهده تکلیف ${item.title}`}
+                  style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
                 >
                   <div className={`assignment-icon ${item.is_red ? 'important-icon' : ''}`}>
                     <Icon name={item.is_red ? 'star' : 'book'} size={19} />
@@ -284,7 +299,10 @@ export default function HomeworkPage() {
                       <h3>{item.title}</h3>
 
                       {item.is_red && (
-                        <span className="important-badge">مهم</span>
+                        <span className="important-badge">
+                          <Icon name="star" size={10} />
+                          مهم
+                        </span>
                       )}
                     </div>
 
@@ -332,37 +350,61 @@ export default function HomeworkPage() {
       <style jsx>{`
         .homework-page {
           --navy: #173b50;
-          --navy-dark: #102f42;
           --teal: #0d9488;
-          --teal-light: #e5f5f2;
-          --background: #f3f7f8;
-          --surface: #ffffff;
-          --text: #193748;
-          --muted: #71818a;
-          --border: #e5edef;
-
+          --muted: #758b94;
           position: relative;
           isolation: isolate;
           min-height: 100vh;
           overflow: hidden;
           padding: 22px 18px 28px;
-          background: var(--background);
-          color: var(--text);
+          color: var(--navy);
+          background:
+            radial-gradient(ellipse at 50% -15%, rgba(255,255,255,.98), transparent 52%),
+            linear-gradient(145deg, #edf6f6 0%, #f4f8f9 48%, #eaf4f3 100%);
           font-family: var(--font-vazirmatn), Tahoma, sans-serif;
         }
 
-        .page-decoration {
+        .ambient {
           position: absolute;
           z-index: -1;
-          top: -190px;
-          right: 50%;
-          width: 490px;
-          height: 360px;
-          transform: translateX(50%);
-          border-radius: 50%;
-          background: rgba(13, 148, 136, 0.07);
-          filter: blur(85px);
           pointer-events: none;
+          border-radius: 50%;
+          filter: blur(75px);
+        }
+
+        .ambient-one {
+          top: -160px;
+          right: -120px;
+          width: 440px;
+          height: 440px;
+          background: rgba(20, 184, 166, .19);
+        }
+
+        .ambient-two {
+          top: 340px;
+          left: -190px;
+          width: 440px;
+          height: 440px;
+          background: rgba(56, 189, 248, .12);
+        }
+
+        .ambient-three {
+          right: 30%;
+          bottom: -220px;
+          width: 420px;
+          height: 420px;
+          background: rgba(52, 211, 153, .12);
+        }
+
+        .background-grid {
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          opacity: .16;
+          pointer-events: none;
+          background-image: radial-gradient(#8caeae 0.7px, transparent 0.7px);
+          background-size: 23px 23px;
+          mask-image: linear-gradient(to bottom, black, transparent 80%);
         }
 
         .container {
@@ -371,11 +413,31 @@ export default function HomeworkPage() {
           margin: 0 auto;
         }
 
+        .glass-panel {
+          background: rgba(255, 255, 255, .57);
+          border: 1px solid rgba(255, 255, 255, .88);
+          box-shadow:
+            0 15px 45px rgba(31, 76, 86, .055),
+            inset 0 1px 0 rgba(255, 255, 255, .9);
+          backdrop-filter: blur(24px) saturate(150%);
+          -webkit-backdrop-filter: blur(24px) saturate(150%);
+        }
+
         .topbar {
           display: flex;
           align-items: center;
           gap: 12px;
-          min-height: 46px;
+          min-height: 65px;
+          padding: 11px 13px;
+          border-radius: 21px;
+        }
+
+        .glass-control {
+          background: rgba(255, 255, 255, .68);
+          border: 1px solid rgba(255, 255, 255, .95);
+          box-shadow: 0 4px 13px rgba(23, 59, 80, .045);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
         }
 
         .back-button {
@@ -386,34 +448,34 @@ export default function HomeworkPage() {
           height: 40px;
           padding: 0;
           color: var(--navy);
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 12px;
+          border-radius: 13px;
           cursor: pointer;
-          transition: background 0.2s, border-color 0.2s;
+          transition: .2s ease;
         }
 
         .back-button:hover {
-          background: #eaf5f4;
-          border-color: #b7ded9;
+          color: var(--teal);
+          background: #e8f7f4;
+          transform: translateY(-2px);
         }
 
         .brand {
           display: flex;
           align-items: center;
-          gap: 9px;
+          gap: 10px;
           margin-right: auto;
         }
 
         .brand-logo {
           display: grid;
           place-items: center;
-          width: 40px;
-          height: 40px;
+          width: 41px;
+          height: 41px;
           color: #fff;
           background: linear-gradient(145deg, #1d5269, #0d9488);
-          border-radius: 12px;
-          box-shadow: 0 5px 12px rgba(13, 148, 136, 0.15);
+          border: 1px solid rgba(255,255,255,.4);
+          border-radius: 14px;
+          box-shadow: 0 7px 18px rgba(13, 148, 136, .23);
         }
 
         .brand-text {
@@ -438,24 +500,32 @@ export default function HomeworkPage() {
         }
 
         .brand-status {
-          display: grid;
-          place-items: center;
-          width: 29px;
-          height: 29px;
-          border: 1px solid #dce9eb;
-          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          padding: 7px 10px;
+          color: #168477;
+          background: rgba(225, 248, 241, .72);
+          border: 1px solid rgba(183, 231, 218, .8);
+          border-radius: 20px;
         }
 
-        .brand-status span {
+        .brand-status > span:first-child {
           width: 7px;
           height: 7px;
-          background: var(--teal);
+          background: #10b981;
           border-radius: 50%;
-          box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+          box-shadow: 0 0 0 4px rgba(16,185,129,.12);
+        }
+
+        .status-label {
+          font-size: 10px;
+          font-weight: 800;
         }
 
         .page-heading {
-          padding: 38px 0 29px;
+          position: relative;
+          padding: 39px 5px 29px;
         }
 
         .eyebrow {
@@ -464,14 +534,18 @@ export default function HomeworkPage() {
           gap: 8px;
           color: var(--teal);
           font-size: 11px;
-          font-weight: 700;
+          font-weight: 800;
         }
 
-        .eyebrow-line {
-          width: 19px;
-          height: 2px;
-          background: var(--teal);
-          border-radius: 2px;
+        .eyebrow-icon {
+          display: grid;
+          place-items: center;
+          width: 24px;
+          height: 24px;
+          color: #0d9488;
+          background: rgba(255,255,255,.65);
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 8px;
         }
 
         .page-heading h1 {
@@ -480,11 +554,12 @@ export default function HomeworkPage() {
           font-size: clamp(29px, 6vw, 36px);
           font-weight: 900;
           line-height: 1.5;
-          letter-spacing: -0.7px;
+          letter-spacing: -.7px;
         }
 
         .page-heading h1 span {
           color: var(--teal);
+          text-shadow: 0 5px 20px rgba(13,148,136,.12);
         }
 
         .intro {
@@ -494,12 +569,26 @@ export default function HomeworkPage() {
           line-height: 2;
         }
 
+        .heading-decoration {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          margin-top: 17px;
+        }
+
+        .heading-decoration span {
+          height: 3px;
+          border-radius: 5px;
+          background: linear-gradient(90deg, #0d9488, #71c9bd);
+        }
+
+        .heading-decoration span:nth-child(1) { width: 27px; }
+        .heading-decoration span:nth-child(2) { width: 10px; opacity: .55; }
+        .heading-decoration span:nth-child(3) { width: 5px; opacity: .3; }
+
         .list-section {
-          padding: 17px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 20px;
-          box-shadow: 0 8px 30px rgba(23, 59, 80, 0.045);
+          padding: 18px;
+          border-radius: 25px;
         }
 
         .list-heading {
@@ -521,11 +610,13 @@ export default function HomeworkPage() {
           display: grid;
           flex-shrink: 0;
           place-items: center;
-          width: 38px;
-          height: 38px;
+          width: 40px;
+          height: 40px;
           color: var(--teal);
-          background: var(--teal-light);
-          border-radius: 12px;
+          background: linear-gradient(145deg, rgba(229,248,244,.95), rgba(255,255,255,.85));
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 13px;
+          box-shadow: 0 5px 14px rgba(13,148,136,.07);
         }
 
         .list-heading h2 {
@@ -537,7 +628,7 @@ export default function HomeworkPage() {
 
         .list-heading p {
           margin: 4px 0 0;
-          color: #89989e;
+          color: #899da3;
           font-size: 10px;
         }
 
@@ -546,12 +637,13 @@ export default function HomeworkPage() {
           flex-shrink: 0;
           align-items: center;
           gap: 5px;
-          min-height: 30px;
-          padding: 0 10px;
+          min-height: 31px;
+          padding: 0 11px;
           color: #62777f;
-          background: #f1f7f7;
-          border: 1px solid #e3eeee;
-          border-radius: 9px;
+          background: rgba(255,255,255,.62);
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 10px;
+          box-shadow: 0 3px 12px rgba(23,59,80,.035);
           font-size: 10px;
         }
 
@@ -567,13 +659,19 @@ export default function HomeworkPage() {
           border: 2px solid #d6e8e6;
           border-top-color: var(--teal);
           border-radius: 50%;
-          animation: spin 0.8s linear infinite;
+          animation: spin .8s linear infinite;
+        }
+
+        .section-divider {
+          height: 1px;
+          margin-bottom: 15px;
+          background: linear-gradient(90deg, transparent, rgba(145,180,181,.35), transparent);
         }
 
         .homework-list {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 9px;
         }
 
         .homework-card {
@@ -581,29 +679,46 @@ export default function HomeworkPage() {
           display: flex;
           align-items: center;
           width: 100%;
-          min-height: 68px;
+          min-height: 70px;
           gap: 11px;
           padding: 10px 12px;
           overflow: hidden;
           color: inherit;
           text-align: right;
-          background: #fff;
-          border: 1px solid #e9eff0;
-          border-radius: 13px;
+          background: rgba(255,255,255,.58);
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 16px;
+          box-shadow:
+            0 5px 17px rgba(23,59,80,.035),
+            inset 0 1px 0 rgba(255,255,255,.95);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
           cursor: pointer;
-          transition:
-            background 0.18s ease,
-            border-color 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-          animation: enter 0.25s ease both;
+          transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+          animation: enter .35s ease both;
+        }
+
+        .homework-card::before {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 3px;
+          height: 100%;
+          content: '';
+          background: linear-gradient(180deg, #5cc8b8, #0d9488);
+          opacity: 0;
+          transition: opacity .2s ease;
         }
 
         .homework-card:hover {
-          background: #f9fdfc;
-          border-color: #b9ded9;
-          box-shadow: 0 5px 15px rgba(13, 148, 136, 0.07);
-          transform: translateY(-1px);
+          background: rgba(255,255,255,.84);
+          border-color: rgba(146,211,201,.85);
+          box-shadow: 0 9px 24px rgba(13,148,136,.09);
+          transform: translateY(-2px);
+        }
+
+        .homework-card:hover::before {
+          opacity: 1;
         }
 
         .homework-card:focus-visible,
@@ -614,12 +729,16 @@ export default function HomeworkPage() {
         }
 
         .important-card {
-          background: #fffdf8;
-          border-color: #f0dfb9;
+          background: rgba(255, 250, 238, .67);
+          border-color: rgba(245, 220, 169, .8);
+        }
+
+        .important-card::before {
+          background: linear-gradient(180deg, #e8b957, #c28b2f);
         }
 
         .important-card:hover {
-          background: #fffaf0;
+          background: rgba(255, 249, 231, .92);
           border-color: #e6c982;
         }
 
@@ -627,18 +746,19 @@ export default function HomeworkPage() {
           display: grid;
           flex-shrink: 0;
           place-items: center;
-          width: 39px;
-          height: 39px;
+          width: 40px;
+          height: 40px;
           color: #287d7a;
-          background: #eaf6f4;
-          border: 1px solid #dcefeb;
-          border-radius: 11px;
+          background: linear-gradient(145deg, rgba(224,246,241,.95), rgba(255,255,255,.9));
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 13px;
+          box-shadow: 0 4px 11px rgba(13,148,136,.07);
         }
 
         .important-icon {
           color: #b17b24;
-          background: #fff4db;
-          border-color: #f4e5c2;
+          background: linear-gradient(145deg, #fff0ce, #fffaf0);
+          border-color: rgba(255,255,255,.95);
         }
 
         .assignment-content {
@@ -667,11 +787,12 @@ export default function HomeworkPage() {
         .important-badge {
           display: inline-flex;
           align-items: center;
-          padding: 1px 7px;
+          gap: 3px;
+          padding: 2px 7px;
           color: #a66f1c;
-          background: #fff3d8;
-          border: 1px solid #f1e0b8;
-          border-radius: 6px;
+          background: rgba(255, 243, 216, .85);
+          border: 1px solid rgba(241, 224, 184, .9);
+          border-radius: 7px;
           font-size: 9px;
           line-height: 1.7;
         }
@@ -680,36 +801,42 @@ export default function HomeworkPage() {
           display: flex;
           align-items: center;
           gap: 5px;
-          color: #84939a;
+          color: #84979d;
           font-size: 10px;
           line-height: 1.7;
         }
 
         .assignment-date :global(svg) {
           flex-shrink: 0;
-          color: #0d9488;
+          color: var(--teal);
         }
 
         .assignment-arrow {
           display: grid;
           flex-shrink: 0;
           place-items: center;
-          width: 28px;
-          height: 28px;
+          width: 29px;
+          height: 29px;
           color: #458e89;
-          background: #f0f8f7;
-          border-radius: 9px;
+          background: rgba(230,247,243,.8);
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 10px;
+          transition: transform .2s ease;
         }
 
         .assignment-arrow :global(svg) {
           transform: rotate(180deg);
         }
 
+        .homework-card:hover .assignment-arrow {
+          transform: translateX(-3px);
+        }
+
         .assignment-number {
           position: absolute;
-          top: 4px;
-          left: 8px;
-          color: #b4c7c9;
+          top: 5px;
+          left: 9px;
+          color: #a9c0c1;
           font-size: 8px;
           pointer-events: none;
         }
@@ -718,23 +845,27 @@ export default function HomeworkPage() {
           display: flex;
           align-items: center;
           flex-direction: column;
-          padding: 32px 18px;
+          padding: 35px 18px;
           text-align: center;
-          background: #fbfdfd;
-          border: 1px solid #e7eff0;
-          border-radius: 14px;
+          background: rgba(255,255,255,.48);
+          border: 1px solid rgba(255,255,255,.88);
+          border-radius: 19px;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
         }
 
         .state-icon {
           display: grid;
           place-items: center;
-          width: 49px;
-          height: 49px;
-          margin-bottom: 13px;
+          width: 51px;
+          height: 51px;
+          margin-bottom: 14px;
           color: var(--teal);
-          background: var(--teal-light);
-          border: 1px solid #d6eeea;
-          border-radius: 15px;
+          background: rgba(225,246,241,.8);
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 16px;
+          box-shadow: 0 6px 18px rgba(13,148,136,.08);
         }
 
         .state-card h3 {
@@ -747,7 +878,7 @@ export default function HomeworkPage() {
         .state-card p {
           max-width: 330px;
           margin: 8px 0 0;
-          color: #829198;
+          color: #82969d;
           font-size: 11px;
           line-height: 2;
         }
@@ -757,22 +888,24 @@ export default function HomeworkPage() {
           align-items: center;
           justify-content: center;
           gap: 7px;
-          min-height: 38px;
+          min-height: 39px;
           margin-top: 17px;
-          padding: 0 14px;
+          padding: 0 15px;
           color: #fff;
-          background: var(--teal);
-          border: 1px solid var(--teal);
-          border-radius: 9px;
+          background: linear-gradient(135deg, #159e91, #087e74);
+          border: 1px solid rgba(255,255,255,.5);
+          border-radius: 11px;
+          box-shadow: 0 6px 16px rgba(13,148,136,.2);
           font-family: inherit;
           font-size: 11px;
           font-weight: 700;
           cursor: pointer;
-          transition: background 0.2s;
+          transition: transform .2s ease, box-shadow .2s ease;
         }
 
         .retry-button:hover {
-          background: #087e74;
+          transform: translateY(-2px);
+          box-shadow: 0 9px 20px rgba(13,148,136,.25);
         }
 
         .empty-illustration {
@@ -787,12 +920,13 @@ export default function HomeworkPage() {
         .empty-circle {
           display: grid;
           place-items: center;
-          width: 58px;
-          height: 58px;
+          width: 59px;
+          height: 59px;
           color: var(--teal);
-          background: #e7f5f2;
-          border: 1px solid #d5ebe7;
-          border-radius: 18px;
+          background: linear-gradient(145deg, rgba(222,245,239,.95), rgba(255,255,255,.9));
+          border: 1px solid rgba(255,255,255,.95);
+          border-radius: 19px;
+          box-shadow: 0 8px 22px rgba(13,148,136,.1);
           transform: rotate(-4deg);
         }
 
@@ -819,10 +953,11 @@ export default function HomeworkPage() {
           align-items: center;
           gap: 6px;
           margin-top: 17px;
-          padding: 7px 10px;
+          padding: 7px 11px;
           color: #16847b;
-          background: #eaf6f3;
-          border-radius: 8px;
+          background: rgba(225,246,239,.8);
+          border: 1px solid rgba(255,255,255,.9);
+          border-radius: 9px;
           font-size: 10px;
         }
 
@@ -830,18 +965,18 @@ export default function HomeworkPage() {
           display: flex;
           align-items: center;
           gap: 11px;
-          min-height: 68px;
+          min-height: 70px;
           padding: 10px 12px;
-          background: #fff;
-          border: 1px solid #e9eff0;
-          border-radius: 13px;
+          background: rgba(255,255,255,.55);
+          border: 1px solid rgba(255,255,255,.9);
+          border-radius: 16px;
         }
 
         .skeleton-icon {
           flex-shrink: 0;
-          width: 39px;
-          height: 39px;
-          border-radius: 11px;
+          width: 40px;
+          height: 40px;
+          border-radius: 13px;
         }
 
         .skeleton-body {
@@ -856,28 +991,17 @@ export default function HomeworkPage() {
           border-radius: 5px;
         }
 
-        .title-line {
-          width: 53%;
-        }
-
-        .date-line {
-          width: 32%;
-          height: 6px;
-        }
+        .title-line { width: 53%; }
+        .date-line { width: 32%; height: 6px; }
 
         .skeleton-arrow {
-          width: 28px;
-          height: 28px;
-          border-radius: 9px;
+          width: 29px;
+          height: 29px;
+          border-radius: 10px;
         }
 
         .shimmer {
-          background: linear-gradient(
-            100deg,
-            #edf2f2 25%,
-            #e2ebeb 50%,
-            #edf2f2 75%
-          );
+          background: linear-gradient(100deg, rgba(220,235,234,.65) 25%, rgba(255,255,255,.9) 50%, rgba(220,235,234,.65) 75%);
           background-size: 200% 100%;
           animation: shimmer 1.5s ease-in-out infinite;
         }
@@ -887,8 +1011,8 @@ export default function HomeworkPage() {
           align-items: center;
           justify-content: center;
           gap: 7px;
-          margin-top: 14px;
-          color: #84949a;
+          margin-top: 15px;
+          color: #84979d;
           font-size: 10px;
           line-height: 1.8;
           text-align: center;
@@ -904,7 +1028,7 @@ export default function HomeworkPage() {
           display: flex;
           align-items: center;
           flex-direction: column;
-          margin-top: 34px;
+          margin-top: 35px;
           text-align: center;
         }
 
@@ -912,12 +1036,7 @@ export default function HomeworkPage() {
           width: 100%;
           height: 1px;
           margin-bottom: 17px;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            #d7e5e6,
-            transparent
-          );
+          background: linear-gradient(90deg, transparent, rgba(153,185,185,.55), transparent);
         }
 
         .footer-brand {
@@ -936,120 +1055,63 @@ export default function HomeworkPage() {
 
         .footer p {
           margin: 6px 0 0;
-          color: #94a1a5;
+          color: #94a5aa;
           font-size: 10px;
           line-height: 1.8;
         }
 
         @keyframes spin {
-          to {
-            transform: rotate(360deg);
-          }
+          to { transform: rotate(360deg); }
         }
 
         @keyframes shimmer {
-          to {
-            background-position: -200% 0;
-          }
+          to { background-position: -200% 0; }
         }
 
         @keyframes enter {
-          from {
-            opacity: 0;
-            transform: translateY(4px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          from { opacity: 0; transform: translateY(7px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         @media (min-width: 600px) {
-          .homework-page {
-            padding-top: 27px;
-          }
-
-          .page-heading {
-            padding-top: 42px;
-            padding-bottom: 32px;
-          }
-
-          .list-section {
-            padding: 20px;
-          }
-
-          .homework-card {
-            min-height: 71px;
-            padding: 11px 14px;
-          }
+          .homework-page { padding-top: 27px; }
+          .page-heading { padding-top: 42px; padding-bottom: 32px; }
+          .list-section { padding: 21px; }
+          .homework-card { min-height: 73px; padding: 11px 14px; }
         }
 
         @media (max-width: 420px) {
-          .homework-page {
-            padding: 15px 12px 20px;
-          }
-
-          .page-heading {
-            padding-top: 30px;
-            padding-bottom: 23px;
-          }
-
-          .page-heading h1 {
-            font-size: 30px;
-          }
-
-          .intro {
-            font-size: 11px;
-          }
-
-          .list-section {
-            padding: 12px;
-            border-radius: 16px;
-          }
-
-          .list-heading {
-            margin-bottom: 12px;
-          }
-
-          .homework-list {
-            gap: 6px;
-          }
-
-          .homework-card {
-            min-height: 63px;
-            gap: 8px;
-            padding: 9px;
-            border-radius: 11px;
-          }
-
-          .assignment-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-          }
-
-          .assignment-title-row h3 {
-            font-size: 11px;
-          }
-
-          .assignment-date {
-            font-size: 9px;
-          }
-
-          .assignment-arrow {
-            width: 25px;
-            height: 25px;
-          }
+          .homework-page { padding: 15px 12px 20px; }
+          .topbar { min-height: 59px; padding: 9px; border-radius: 17px; }
+          .page-heading { padding-top: 30px; padding-bottom: 23px; }
+          .page-heading h1 { font-size: 30px; }
+          .intro { font-size: 11px; }
+          .list-section { padding: 12px; border-radius: 19px; }
+          .list-heading { margin-bottom: 12px; }
+          .homework-list { gap: 7px; }
+          .homework-card { min-height: 65px; gap: 8px; padding: 9px; border-radius: 13px; }
+          .assignment-icon { width: 35px; height: 35px; border-radius: 11px; }
+          .assignment-title-row h3 { font-size: 11px; }
+          .assignment-date { font-size: 9px; }
+          .assignment-arrow { width: 26px; height: 26px; }
+          .status-label { display: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
           *,
           *::before,
           *::after {
-            animation-duration: 0.01ms !important;
+            animation-duration: .01ms !important;
             animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
+            transition-duration: .01ms !important;
+          }
+        }
+
+        @supports not (backdrop-filter: blur(10px)) {
+          .glass-panel,
+          .homework-card,
+          .state-card {
+            background: rgba(255,255,255,.94);
           }
         }
       `}</style>

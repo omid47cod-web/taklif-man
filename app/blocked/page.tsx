@@ -87,41 +87,74 @@ export default async function BlockedPage() {
   return (
     <main
       dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f3f7f8] px-4 py-10 text-[#173b50] sm:px-6"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#eaf3f4] px-4 py-10 text-[#173b50] sm:px-6"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-[#0d9488]/[0.07] blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-36 -left-24 h-96 w-96 rounded-full bg-[#173b50]/[0.05] blur-3xl" />
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(13,148,136,0.17),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(59,130,246,0.12),transparent_45%)]" />
 
-      <section className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-[#e2ebed] bg-white shadow-[0_18px_60px_rgba(23,59,80,0.09)]">
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal-400/20 blur-[90px]" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 h-[440px] w-[440px] rounded-full bg-blue-400/15 blur-[100px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/50 blur-[90px]" />
+
+      {/* Main Card */}
+      <section className="blocked-card relative w-full max-w-lg overflow-hidden rounded-[32px] border border-white/75 bg-white/55 shadow-[0_25px_80px_rgba(23,59,80,0.13)] backdrop-blur-2xl">
+
         {/* Top accent */}
-        <div className="h-1.5 w-full bg-gradient-to-l from-[#0d9488] via-[#173b50] to-[#0d9488]" />
+        <div className="h-1.5 w-full bg-gradient-to-l from-teal-400 via-[#173b50] to-teal-400" />
 
-        <div className="px-5 py-9 sm:px-9 sm:py-11">
+        {/* Glass reflection */}
+        <div className="pointer-events-none absolute -right-20 -top-32 h-64 w-64 rounded-full bg-white/70 blur-3xl" />
+
+        <div className="relative px-5 py-9 sm:px-9 sm:py-11">
+
           {/* Status */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-5 flex h-[82px] w-[82px] items-center justify-center rounded-[26px] border border-red-100 bg-red-50 text-red-500">
-              <LockIcon size={35} />
+
+            <div className="relative mb-6">
+              <div className="absolute inset-0 rounded-[30px] bg-red-400/20 blur-2xl" />
+
+              <div className="relative flex h-[88px] w-[88px] items-center justify-center rounded-[28px] border border-white/90 bg-gradient-to-br from-white/90 to-red-50/75 text-red-500 shadow-[0_12px_35px_rgba(239,68,68,0.12)] backdrop-blur-xl">
+                <LockIcon size={37} />
+              </div>
+
+              <span className="absolute -bottom-1 -left-1 flex h-7 w-7 items-center justify-center rounded-full border-[3px] border-white bg-red-500 text-white shadow-md">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </span>
             </div>
 
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-2 text-xs font-bold text-red-600">
-              <span className="h-2 w-2 rounded-full bg-red-500" />
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200/70 bg-red-50/65 px-4 py-2 text-xs font-bold text-red-600 shadow-sm backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-50" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+              </span>
               وضعیت حساب: مسدود
             </div>
 
-            <h1 className="text-xl font-extrabold leading-relaxed tracking-tight text-[#173b50] sm:text-2xl">
+            <h1 className="text-xl font-black leading-relaxed tracking-tight text-[#173b50] sm:text-2xl">
               دسترسی شما مسدود شده است
             </h1>
 
-            <p className="mt-3 max-w-sm text-sm leading-7 text-[#71838b]">
+            <p className="mt-3 max-w-sm text-sm leading-8 text-[#71838b]">
               در حال حاضر امکان دسترسی به بخش‌های دانش‌آموزی برای حساب شما وجود ندارد.
             </p>
           </div>
 
-          {/* Block reason */}
-          <div className="mt-8 rounded-[22px] border border-[#dcece9] bg-[#f5fbfa] p-4 sm:p-5">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cce7e2] bg-white text-[#0d9488]">
+          {/* Block Reason */}
+          <div className="mt-8 rounded-[25px] border border-white/90 bg-white/45 p-4 shadow-[0_8px_30px_rgba(23,59,80,0.045)] backdrop-blur-xl sm:p-5">
+
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-teal-100/80 bg-gradient-to-br from-white/90 to-teal-50/80 text-[#0d9488] shadow-sm">
                 <AlertIcon />
               </span>
 
@@ -135,7 +168,7 @@ export default async function BlockedPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#e4eeee] bg-white px-4 py-3.5">
+            <div className="rounded-2xl border border-white/90 bg-white/60 px-4 py-4 shadow-inner backdrop-blur-lg">
               <p className="break-words text-sm leading-8 text-[#526b75]">
                 {reason}
               </p>
@@ -143,26 +176,51 @@ export default async function BlockedPage() {
           </div>
 
           {/* Guidance */}
-          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#e7edef] bg-[#f8fafb] p-4">
+          <div className="mt-5 flex items-start gap-3 rounded-[20px] border border-white/80 bg-white/40 p-4 shadow-sm backdrop-blur-xl">
             <span className="mt-0.5 shrink-0 text-[#0d9488]">
               <AlertIcon />
             </span>
 
-            <p className="text-xs leading-7 text-[#71838b]">
+            <p className="text-xs leading-8 text-[#71838b]">
               اگر درباره این محدودیت پرسشی دارید یا فکر می‌کنید اشتباهی رخ داده است، برای پیگیری موضوع با مدیریت برنامه هماهنگ کنید.
             </p>
           </div>
 
           {/* Footer */}
-          <div className="mt-8 flex items-center justify-center gap-2 text-xs text-[#91a0a5]">
+          <div className="mt-9 flex items-center justify-center gap-2 text-xs text-[#91a0a5]">
             <span className="text-[#0d9488]">✦</span>
-            <span className="font-bold text-[#173b50]">تکلیف من</span>
+            <span className="font-black text-[#173b50]">تکلیف من</span>
             <span className="mx-1 text-[#d8e1e3]">|</span>
             <span>مدیریت دسترسی</span>
             <span className="text-[#0d9488]">✦</span>
           </div>
         </div>
       </section>
+
+      <style>{`
+        .blocked-card {
+          animation: blockedEnter 650ms cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        @keyframes blockedEnter {
+          from {
+            opacity: 0;
+            transform: translateY(22px) scale(.98);
+            filter: blur(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .blocked-card {
+            animation: none;
+          }
+        }
+      `}</style>
     </main>
   )
 }

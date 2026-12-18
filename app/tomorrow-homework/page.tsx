@@ -36,116 +36,53 @@ function Icon({
     case 'arrow':
       return (
         <svg {...common}>
-          <path
-            d="M5 12H19M13 6L19 12L13 18"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
 
     case 'calendar':
       return (
         <svg {...common}>
-          <rect
-            x="3.5"
-            y="5"
-            width="17"
-            height="16"
-            rx="3"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M7.5 3.5V7M16.5 3.5V7M3.5 10H20.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
+          <rect x="3.5" y="5" width="17" height="16" rx="3" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M7.5 3.5V7M16.5 3.5V7M3.5 10H20.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       )
 
     case 'star':
       return (
         <svg {...common}>
-          <path
-            d="M12 3.5L14.6 9.1L20.5 9.8L16.1 13.8L17.3 19.7L12 16.7L6.7 19.7L7.9 13.8L3.5 9.8L9.4 9.1L12 3.5Z"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
+          <path d="M12 3.5L14.6 9.1L20.5 9.8L16.1 13.8L17.3 19.7L12 16.7L6.7 19.7L7.9 13.8L3.5 9.8L9.4 9.1L12 3.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
         </svg>
       )
 
     case 'book':
       return (
         <svg {...common}>
-          <path
-            d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V19H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M4 5.5V21.5M8 7H16M8 11H15"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V19H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M4 5.5V21.5M8 7H16M8 11H15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       )
 
     case 'refresh':
       return (
         <svg {...common}>
-          <path
-            d="M20 7V12H15M4 17V12H9"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M5.6 9A7 7 0 0 1 18 6L20 12M4 12L6 18A7 7 0 0 0 18.4 15"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M20 7V12H15M4 17V12H9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M5.6 9A7 7 0 0 1 18 6L20 12M4 12L6 18A7 7 0 0 0 18.4 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
 
     case 'alert':
       return (
         <svg {...common}>
-          <circle
-            cx="12"
-            cy="12"
-            r="9"
-            stroke="currentColor"
-            strokeWidth="1.7"
-          />
-          <path
-            d="M12 7.5V12.5M12 16.5H12.01"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
+          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
+          <path d="M12 7.5V12.5M12 16.5H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       )
 
     case 'check':
       return (
         <svg {...common}>
-          <path
-            d="M5 12.5L9.5 17L19 7"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M5 12.5L9.5 17L19 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
   }
@@ -239,6 +176,10 @@ export default function TomorrowHomeworkPage() {
 
   return (
     <main className="page" dir="rtl">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="ambient ambient-three" />
+
       <div className="container">
         <header className="header">
           <button
@@ -382,9 +323,7 @@ export default function TomorrowHomeworkPage() {
                       </span>
 
                       {item.is_red && (
-                        <span className="important-badge">
-                          مهم
-                        </span>
+                        <span className="important-badge">مهم</span>
                       )}
                     </div>
 
@@ -420,17 +359,50 @@ export default function TomorrowHomeworkPage() {
 
       <style jsx>{`
         .page {
+          position: relative;
+          isolation: isolate;
           min-height: 100vh;
           padding: 25px 18px 35px;
+          overflow: hidden;
           background:
-            radial-gradient(
-              circle at 85% 0%,
-              rgba(13, 148, 136, 0.08),
-              transparent 30%
-            ),
-            #f3f7f8;
+            radial-gradient(ellipse at 85% 0%, rgba(13, 148, 136, 0.13), transparent 38%),
+            radial-gradient(ellipse at 5% 75%, rgba(76, 145, 170, 0.10), transparent 38%),
+            linear-gradient(145deg, #f7fbfc 0%, #eef5f6 48%, #f5f9fa 100%);
           color: #173b50;
           font-family: inherit;
+        }
+
+        .ambient {
+          position: absolute;
+          z-index: -1;
+          pointer-events: none;
+          border-radius: 50%;
+          filter: blur(75px);
+          opacity: 0.55;
+        }
+
+        .ambient-one {
+          width: 300px;
+          height: 300px;
+          top: 80px;
+          right: -180px;
+          background: rgba(13, 148, 136, 0.17);
+        }
+
+        .ambient-two {
+          width: 350px;
+          height: 350px;
+          top: 48%;
+          left: -230px;
+          background: rgba(91, 154, 179, 0.15);
+        }
+
+        .ambient-three {
+          width: 220px;
+          height: 220px;
+          bottom: -130px;
+          right: 35%;
+          background: rgba(13, 148, 136, 0.10);
         }
 
         .container {
@@ -450,19 +422,22 @@ export default function TomorrowHomeworkPage() {
           width: 42px;
           height: 42px;
           margin-bottom: 22px;
-          border: 1px solid #e1e9ec;
+          border: 1px solid rgba(255, 255, 255, 0.85);
           border-radius: 14px;
-          background: #ffffff;
+          background: rgba(255, 255, 255, 0.58);
           color: #173b50;
           cursor: pointer;
-          box-shadow: 0 3px 12px rgba(23, 59, 80, 0.04);
+          box-shadow: 0 5px 18px rgba(23, 59, 80, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
           transition: 0.2s ease;
         }
 
         .back-button:hover {
-          border-color: #0d9488;
+          border-color: rgba(13, 148, 136, 0.4);
           color: #0d9488;
           transform: translateX(2px);
+          box-shadow: 0 8px 22px rgba(13, 148, 136, 0.10);
         }
 
         .brand-line {
@@ -476,7 +451,8 @@ export default function TomorrowHomeworkPage() {
           width: 24px;
           height: 3px;
           border-radius: 5px;
-          background: #0d9488;
+          background: linear-gradient(90deg, #0d9488, #62c9b9);
+          box-shadow: 0 0 12px rgba(13, 148, 136, 0.25);
         }
 
         .brand-line small {
@@ -522,28 +498,55 @@ export default function TomorrowHomeworkPage() {
         }
 
         .header-icon {
+          position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
           width: 65px;
           height: 65px;
           flex-shrink: 0;
-          border: 1px solid #d7eeeb;
+          border: 1px solid rgba(255, 255, 255, 0.9);
           border-radius: 21px;
-          background: #e7f5f3;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(220, 244, 240, 0.58));
           color: #0d9488;
+          box-shadow: 0 10px 28px rgba(23, 59, 80, 0.07), inset 0 1px 0 white;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+        }
+
+        .header-icon::after {
+          position: absolute;
+          inset: 5px;
+          border: 1px solid rgba(13, 148, 136, 0.08);
+          border-radius: 16px;
+          content: '';
+          pointer-events: none;
         }
 
         .overview {
+          position: relative;
           display: flex;
           align-items: center;
           gap: 13px;
           padding: 15px;
           margin-bottom: 25px;
-          border: 1px solid #dcebe9;
-          border-radius: 19px;
-          background: #ffffff;
-          box-shadow: 0 5px 18px rgba(23, 59, 80, 0.035);
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 21px;
+          background: linear-gradient(120deg, rgba(255, 255, 255, 0.82), rgba(238, 249, 247, 0.62));
+          box-shadow: 0 10px 30px rgba(23, 59, 80, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px) saturate(145%);
+          -webkit-backdrop-filter: blur(20px) saturate(145%);
+        }
+
+        .overview::before {
+          position: absolute;
+          top: 0;
+          right: 18px;
+          left: 18px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.2), transparent);
+          content: '';
         }
 
         .overview-icon {
@@ -553,8 +556,9 @@ export default function TomorrowHomeworkPage() {
           width: 45px;
           height: 45px;
           flex-shrink: 0;
+          border: 1px solid rgba(13, 148, 136, 0.10);
           border-radius: 14px;
-          background: #e8f5f3;
+          background: rgba(220, 244, 240, 0.75);
           color: #0d9488;
         }
 
@@ -585,8 +589,9 @@ export default function TomorrowHomeworkPage() {
           min-width: 41px;
           height: 41px;
           padding: 0 8px;
+          border: 1px solid rgba(13, 148, 136, 0.09);
           border-radius: 13px;
-          background: #edf6f5;
+          background: rgba(224, 244, 240, 0.75);
           color: #0d9488;
           font-size: 14px;
           font-weight: 850;
@@ -626,17 +631,20 @@ export default function TomorrowHomeworkPage() {
         .section-count {
           flex-shrink: 0;
           padding: 7px 10px;
-          border: 1px solid #e1e9ec;
-          border-radius: 10px;
-          background: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 11px;
+          background: rgba(255, 255, 255, 0.62);
           color: #617b87;
           font-size: 10px;
           font-weight: 700;
+          box-shadow: 0 4px 12px rgba(23, 59, 80, 0.035), inset 0 1px 0 white;
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
         }
 
         .homework-list {
           display: grid;
-          gap: 11px;
+          gap: 13px;
         }
 
         .homework-card {
@@ -648,38 +656,56 @@ export default function TomorrowHomeworkPage() {
           min-height: 108px;
           padding: 15px;
           overflow: hidden;
-          border: 1px solid #e2eaed;
-          border-radius: 19px;
-          background: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.92);
+          border-radius: 21px;
+          background: linear-gradient(130deg, rgba(255, 255, 255, 0.88), rgba(246, 251, 251, 0.64));
           color: #173b50;
           text-align: right;
           cursor: pointer;
           font-family: inherit;
-          box-shadow: 0 4px 15px rgba(23, 59, 80, 0.035);
-          transition:
-            border-color 0.18s ease,
-            box-shadow 0.18s ease,
-            transform 0.18s ease;
+          box-shadow: 0 9px 27px rgba(23, 59, 80, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(18px) saturate(140%);
+          -webkit-backdrop-filter: blur(18px) saturate(140%);
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .homework-card::before {
+          position: absolute;
+          top: 0;
+          right: 16px;
+          left: 16px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+          content: '';
+          pointer-events: none;
         }
 
         .homework-card:hover {
-          border-color: #a9d9d3;
-          box-shadow: 0 7px 20px rgba(13, 148, 136, 0.09);
-          transform: translateY(-2px);
+          border-color: rgba(13, 148, 136, 0.35);
+          background: linear-gradient(130deg, rgba(255, 255, 255, 0.96), rgba(233, 248, 245, 0.78));
+          box-shadow: 0 14px 32px rgba(13, 148, 136, 0.10), inset 0 1px 0 white;
+          transform: translateY(-3px);
         }
 
         .homework-card:active {
           transform: scale(0.99);
         }
 
+        .homework-card:focus-visible,
+        .back-button:focus-visible,
+        .retry-button:focus-visible {
+          outline: 3px solid rgba(13, 148, 136, 0.28);
+          outline-offset: 3px;
+        }
+
         .homework-card.important {
-          border-color: #f0d8d1;
-          background: linear-gradient(110deg, #fffaf8, #ffffff 65%);
+          border-color: rgba(228, 178, 162, 0.48);
+          background: linear-gradient(120deg, rgba(255, 249, 246, 0.88), rgba(255, 255, 255, 0.68));
         }
 
         .homework-card.important:hover {
-          border-color: #e7b8aa;
-          box-shadow: 0 7px 20px rgba(190, 94, 70, 0.07);
+          border-color: rgba(204, 131, 108, 0.55);
+          box-shadow: 0 13px 30px rgba(190, 94, 70, 0.09), inset 0 1px 0 white;
         }
 
         .card-index {
@@ -689,9 +715,9 @@ export default function TomorrowHomeworkPage() {
           width: 42px;
           height: 45px;
           flex-shrink: 0;
-          border: 1px solid #dcefeb;
+          border: 1px solid rgba(13, 148, 136, 0.12);
           border-radius: 13px;
-          background: #edf7f5;
+          background: linear-gradient(145deg, rgba(233, 248, 245, 0.95), rgba(215, 240, 235, 0.7));
           color: #0d9488;
           font-size: 12px;
           font-weight: 850;
@@ -699,8 +725,8 @@ export default function TomorrowHomeworkPage() {
         }
 
         .important .card-index {
-          border-color: #f2dfd9;
-          background: #fff0eb;
+          border-color: rgba(189, 112, 92, 0.15);
+          background: rgba(255, 237, 230, 0.85);
           color: #bd705c;
         }
 
@@ -731,8 +757,9 @@ export default function TomorrowHomeworkPage() {
 
         .important-badge {
           padding: 3px 7px;
-          border-radius: 6px;
-          background: #fff0eb;
+          border: 1px solid rgba(189, 112, 92, 0.12);
+          border-radius: 7px;
+          background: rgba(255, 235, 228, 0.78);
           color: #b96853;
           font-size: 9px;
           font-weight: 800;
@@ -773,36 +800,40 @@ export default function TomorrowHomeworkPage() {
           width: 34px;
           height: 34px;
           flex-shrink: 0;
-          border: 1px solid #e0eeeb;
+          border: 1px solid rgba(13, 148, 136, 0.10);
           border-radius: 11px;
-          background: #f2f8f7;
+          background: rgba(231, 246, 243, 0.8);
           color: #0d9488;
           transition: 0.18s ease;
         }
 
         .homework-card:hover .card-arrow {
-          border-color: #c4e5df;
-          background: #e6f4f1;
+          border-color: rgba(13, 148, 136, 0.2);
+          background: rgba(216, 242, 236, 0.95);
+          transform: translateX(-2px);
         }
 
         .important .card-arrow {
-          border-color: #f2e1dc;
-          background: #fff4f0;
+          border-color: rgba(189, 112, 92, 0.13);
+          background: rgba(255, 242, 236, 0.82);
           color: #bd705c;
         }
 
         .state-card {
+          position: relative;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           min-height: 285px;
           padding: 32px 23px;
-          border: 1px solid #e1e9ec;
-          border-radius: 23px;
-          background: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 26px;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(242, 249, 249, 0.67));
           text-align: center;
-          box-shadow: 0 5px 20px rgba(23, 59, 80, 0.035);
+          box-shadow: 0 12px 35px rgba(23, 59, 80, 0.06), inset 0 1px 0 white;
+          backdrop-filter: blur(20px) saturate(140%);
+          -webkit-backdrop-filter: blur(20px) saturate(140%);
         }
 
         .state-icon {
@@ -812,15 +843,16 @@ export default function TomorrowHomeworkPage() {
           width: 62px;
           height: 62px;
           margin-bottom: 17px;
-          border: 1px solid #d9eeea;
+          border: 1px solid rgba(13, 148, 136, 0.12);
           border-radius: 20px;
-          background: #eaf6f4;
+          background: rgba(224, 244, 240, 0.8);
           color: #0d9488;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
         .error-icon {
-          border-color: #f1dcd6;
-          background: #fff1ed;
+          border-color: rgba(189, 112, 92, 0.16);
+          background: rgba(255, 239, 234, 0.85);
           color: #bd705c;
         }
 
@@ -853,20 +885,22 @@ export default function TomorrowHomeworkPage() {
           gap: 8px;
           margin-top: 20px;
           padding: 11px 18px;
-          border: 1px solid #c8e5e0;
-          border-radius: 12px;
-          background: #eaf6f4;
+          border: 1px solid rgba(13, 148, 136, 0.22);
+          border-radius: 13px;
+          background: rgba(225, 245, 241, 0.85);
           color: #087f76;
           cursor: pointer;
           font-family: inherit;
           font-size: 12px;
           font-weight: 750;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
           transition: 0.2s ease;
         }
 
         .retry-button:hover {
-          border-color: #9dd3ca;
-          background: #dff1ee;
+          border-color: rgba(13, 148, 136, 0.4);
+          background: rgba(210, 239, 233, 0.95);
+          transform: translateY(-1px);
         }
 
         .empty-note {
@@ -875,9 +909,9 @@ export default function TomorrowHomeworkPage() {
           gap: 7px;
           margin-top: 20px;
           padding: 9px 12px;
-          border: 1px solid #e0eeeb;
-          border-radius: 10px;
-          background: #f5faf9;
+          border: 1px solid rgba(13, 148, 136, 0.10);
+          border-radius: 11px;
+          background: rgba(239, 249, 247, 0.8);
           color: #398b82;
           font-size: 10px;
           font-weight: 700;
@@ -897,7 +931,7 @@ export default function TomorrowHomeworkPage() {
         .note-line {
           width: 23px;
           height: 1px;
-          background: #c8dedb;
+          background: rgba(13, 148, 136, 0.25);
         }
 
         .loading-card {
@@ -907,20 +941,18 @@ export default function TomorrowHomeworkPage() {
           gap: 13px;
           min-height: 108px;
           padding: 17px;
-          border: 1px solid #e3ebed;
-          border-radius: 19px;
-          background: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 21px;
+          background: rgba(255, 255, 255, 0.62);
+          box-shadow: 0 8px 24px rgba(23, 59, 80, 0.045), inset 0 1px 0 white;
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
         }
 
         .skeleton-line {
           height: 9px;
           border-radius: 8px;
-          background: linear-gradient(
-            100deg,
-            #edf2f3 20%,
-            #e2ebed 45%,
-            #edf2f3 70%
-          );
+          background: linear-gradient(100deg, rgba(224, 235, 237, 0.65) 20%, rgba(207, 225, 227, 0.85) 45%, rgba(224, 235, 237, 0.65) 70%);
           background-size: 200% 100%;
           animation: shimmer 1.5s linear infinite;
         }
@@ -953,17 +985,12 @@ export default function TomorrowHomeworkPage() {
           width: 17px;
           height: 2px;
           border-radius: 5px;
-          background: #c8dedb;
+          background: rgba(13, 148, 136, 0.25);
         }
 
         @keyframes shimmer {
-          0% {
-            background-position: 200% 0;
-          }
-
-          100% {
-            background-position: -200% 0;
-          }
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
         }
 
         @media (max-width: 480px) {
@@ -985,7 +1012,7 @@ export default function TomorrowHomeworkPage() {
             gap: 10px;
             min-height: 99px;
             padding: 12px;
-            border-radius: 16px;
+            border-radius: 18px;
           }
 
           .card-index {
